@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-Calc Quest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE: a kind coach for a young learner. Tiny sentences. One thing at a time.
+   IDEA: a game path. Pick a section, then 3 big buttons: Learn, Practice, Quiz game.
+   PICTURE: lessons are slides, one idea per screen, with one big Next button.
+   COLOUR and TYPE: electric blue, sunflower, coral; answer tiles red/blue/gold/green. Fredoka + Nunito, large sizes.
+   LAYOUT: one narrow column (720px), big tap targets, almost nothing else on screen. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1330);--card:light-dark(#ffffff,#161e45);--soft:light-dark(#eef2ff,#1c2656);--line:light-dark(#dfe4f5,#2a3570);
+--ink:light-dark(#141a3a,#eef1ff);--mute:light-dark(#566086,#a9b2dc);
+--blue:#2b59ff;--blueD:light-dark(#1f45d6,#6f8cff);--sun:#ffc833;--coral:#ff4f6d;--good:#17a35a;--bad:#e5384f;
+--t0:#e5384f;--t1:#2b6fff;--t2:#e09a00;--t3:#17a35a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:19px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.f{font-family:Fredoka,Nunito,sans-serif;line-height:1.15;text-wrap:balance;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+a{color:var(--blueD)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--blue);color:#fff;display:flex;align-items:center;gap:10px;padding:10px max(4vw,14px);flex-wrap:wrap}
+.logo{font:700 22px Fredoka,sans-serif;color:#fff;text-decoration:none;display:flex;align-items:center;gap:8px}
+.stats{margin-left:auto;display:flex;gap:8px}
+.chip{background:rgba(255,255,255,.18);border-radius:999px;padding:6px 14px;font-weight:800;font-size:16px;white-space:nowrap}
+.chip b{color:var(--sun)}
+main{max-width:720px;margin:0 auto;padding:24px max(4vw,16px) 120px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:16px;padding:14px 22px;min-height:54px;font-weight:800;font-size:19px;background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blueD);transition:transform .08s}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--blueD)}
+.btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn.sun{background:var(--sun);color:#141a3a;box-shadow:0 4px 0 #c99700}
+.btn.coral{background:var(--coral);box-shadow:0 4px 0 #c22b47}
+.btn.good{background:var(--good);box-shadow:0 4px 0 #0e7a41}
+.btn.ghost{background:var(--soft);color:var(--ink);box-shadow:0 3px 0 var(--line)}
+.btn.sm{padding:9px 16px;min-height:46px;font-size:17px;border-radius:13px}
+.btn.wide{width:100%}
+.btn.huge{width:100%;min-height:76px;font-size:24px;border-radius:20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.mute{color:var(--mute)}
+.small{font-size:15px}
+.center{text-align:center}
+.back{background:none;border:0;color:var(--mute);font-weight:800;padding:8px 0;min-height:44px;font-size:17px}
+.title{font-size:clamp(30px,6vw,40px);margin:8px 0 6px}
+.h2{font-size:24px;margin:30px 0 12px}
+.list{display:grid;gap:12px}
+.li{display:flex;align-items:center;gap:14px;text-align:left;width:100%;background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px 16px;min-height:72px}
+.li:hover{border-color:var(--blue)}
+.num{flex:none;width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font:700 19px Fredoka,sans-serif;background:var(--soft)}
+.li.done .num{background:var(--good);color:#fff}
+.li .grow{flex:1;font-weight:800}
+.li .sub{display:block;font-weight:600;font-size:15px;color:var(--mute)}
+.stars{flex:none;font-size:22px;letter-spacing:2px;color:var(--line);white-space:nowrap}
+.stars b{color:var(--sun)}
+@media(max-width:480px){.stars{font-size:16px;letter-spacing:0}.li{padding:12px}.num{width:40px;height:40px;font-size:17px}}
+.big3{display:grid;gap:14px;margin-top:18px}
+.tile{display:flex;align-items:center;gap:16px;border:0;border-radius:22px;padding:20px;color:#fff;text-align:left;min-height:96px;box-shadow:0 5px 0 rgba(0,0,0,.2)}
+.tile .n{flex:none;width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.25);display:grid;place-items:center;font:700 26px Fredoka}
+.tile b{display:block;font:700 26px Fredoka}
+.tile span.s{font-size:16px;opacity:.9}
+.tile .ok{margin-left:auto;font:700 15px Nunito;background:rgba(255,255,255,.25);padding:4px 10px;border-radius:999px;white-space:nowrap}
+.tile.t1{background:var(--blue)}.tile.t2{background:var(--coral)}.tile.t3{background:#e09a00}
+.box{background:var(--soft);border-radius:18px;padding:16px 18px;margin:12px 0}
+.hello{background:var(--blue);color:#fff;border-radius:24px;padding:24px;display:grid;gap:14px}
+.hello h1{font-size:clamp(30px,6vw,40px)}
+.hello p{margin:0;color:#e3e9ff}
+.flag{background:color-mix(in srgb,var(--sun) 16%,transparent);border-radius:14px;padding:10px 14px;font-size:15px;margin:10px 0}
+.bar{height:12px;border-radius:9px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--good);border-radius:9px;transition:width .3s}
+</style>
+<header class="top">
+  <a class="logo" href="#home" aria-label="Home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="2" width="26" height="26" rx="8" fill="#ffc833"/><path d="M7 21 Q12 21 15 14 T23 8" stroke="#141a3a" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="23" cy="8" r="2.6" fill="#ff4f6d"/></svg>Pre-Calc Quest</a>
+  <div class="stats" id="stats"></div>
+</header>
+<main id="app"><p>Loading…</p></main>
+
+<style>
+.slide{min-height:52vh;display:flex;flex-direction:column;justify-content:center;gap:16px;padding:10px 0;animation:pop .25s ease-out}
+.slide p{margin:0;font-size:21px}
+.slidetop{display:flex;align-items:center;gap:12px}
+.slidetop .bar{flex:1}
+.slidenav{display:flex;gap:10px;margin-top:18px}
+.slidenav .btn:last-child{flex:1}
+.key{background:color-mix(in srgb,var(--blue) 10%,transparent);border-radius:18px;padding:16px 18px;font-size:20px}
+.formula{background:var(--card);border:3px dashed var(--blue);border-radius:18px;padding:18px;text-align:center;overflow-x:auto;font-size:22px}
+.formula .cap{font-size:16px;color:var(--mute);margin-top:6px}
+.vars{width:100%;border-collapse:collapse;font-size:18px}
+.vars td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+.vars td:first-child{white-space:nowrap;font-weight:800;width:1%}
+.ex{border:3px solid var(--line);border-radius:18px;overflow:hidden}
+.ex h4{margin:0;padding:12px 16px;background:var(--soft);font:600 19px Fredoka,sans-serif}
+.ex ol{margin:0;padding:14px 16px 14px 44px;font-size:19px}
+.ex li{margin:8px 0}
+.ex li.hide{display:none}
+.ex li.new{animation:pop .25s}
+.warn{background:color-mix(in srgb,var(--coral) 12%,transparent);border-radius:18px;padding:16px 18px;font-size:19px}
+.warn::before{content:"Watch out! ";font-weight:800;color:var(--coral)}
+.sum{background:color-mix(in srgb,var(--good) 12%,transparent);border-radius:18px;padding:16px 18px}
+.sum b{color:var(--good)}
+.sum ul{margin:6px 0 0;padding-left:22px}
+.dtab{width:100%;border-collapse:collapse;text-align:center;font-size:17px}
+.dtab td{border:2px solid var(--line);padding:9px}
+.dtab tr:first-child td,.dtab td:first-child{font-weight:800;background:var(--soft)}
+.scroll{overflow-x:auto}
+.gfig{margin:0 auto;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:8px;max-width:420px;width:100%}
+.gfig svg{width:100%;height:auto;display:block}
+.gfig figcaption{font-size:15px;color:var(--mute);padding:4px 6px 2px}
+.party{font-size:64px;line-height:1}
+</style>
+
+<style>
+.qcard{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,24px);margin:12px 0}
+.qtext{font-size:21px;font-weight:800;margin-bottom:14px}
+.qans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ans{display:flex;align-items:center;gap:10px;border:0;border-radius:16px;padding:14px;min-height:64px;color:#fff;font-weight:800;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform .08s,opacity .2s}
+.ans:active{transform:translateY(3px)}
+.ans .L{flex:none;width:32px;height:32px;border-radius:10px;background:rgba(255,255,255,.25);display:grid;place-items:center;font-family:Fredoka}
+.ans.c0{background:var(--t0)}.ans.c1{background:var(--t1)}.ans.c2{background:var(--t2)}.ans.c3{background:var(--t3)}
+.ans .katex{color:#fff}
+.ans.gopt{flex-direction:column;align-items:stretch;background:var(--card)!important;color:var(--ink);border:3px solid var(--line);box-shadow:none}
+.ans.gopt .L{background:var(--soft)}
+.ans.gopt .katex{color:var(--ink)}
+.ans[disabled]{opacity:.35;cursor:default}
+.ans.right{opacity:1!important;outline:5px solid var(--good);outline-offset:2px}
+.ans.picked-wrong{opacity:.55!important;outline:5px solid var(--bad);outline-offset:2px}
+.big .qtext{font-size:clamp(22px,3.4vw,28px);text-align:center}
+.big .ans{min-height:88px;font-size:20px}
+.numrow{display:flex;gap:10px;flex-wrap:wrap;grid-column:1/-1}
+.numrow input{flex:1;min-width:150px;font:800 22px Nunito,sans-serif;padding:12px 16px;border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink);min-height:58px}
+.numrow .tip{flex-basis:100%;font-size:15px;color:var(--mute)}
+.qfb{margin-top:14px}
+.fb{border-radius:16px;padding:14px 18px;animation:pop .25s ease-out}
+.fb.good{background:color-mix(in srgb,var(--good) 15%,transparent);border:3px solid var(--good)}
+.fb.bad{background:color-mix(in srgb,var(--bad) 11%,transparent);border:3px solid var(--bad)}
+.fb.hint{background:color-mix(in srgb,var(--sun) 18%,transparent);border:3px solid var(--sun)}
+.fb strong{font-family:Fredoka;font-size:22px;display:block;margin-bottom:4px}
+.qtools{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:none;opacity:1}}
+@media(max-width:560px){.qans{grid-template-columns:1fr}}
+.probcard{background:color-mix(in srgb,var(--coral) 9%,var(--card));border:3px solid color-mix(in srgb,var(--coral) 35%,transparent);border-radius:20px;padding:18px;margin:10px 0;font-size:20px;font-weight:700}
+.steps{display:flex;gap:6px;margin:12px 0}
+.steps i{flex:1;height:10px;border-radius:9px;background:var(--soft)}
+.steps i.d{background:var(--good)}.steps i.c{background:var(--sun)}
+.reveal{background:var(--soft);border-radius:16px;padding:14px 18px;margin-top:12px}
+.reveal ol{margin:4px 0 0;padding-left:24px}
+.blitz{background:var(--ink);color:var(--bg);border-radius:26px;padding:clamp(16px,3vw,26px)}
+.blitz .qcard{background:var(--bg);color:var(--ink);border:0}
+.bhead{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-weight:800}
+.bhead .chip{background:color-mix(in srgb,var(--bg) 15%,transparent)}
+.timer{height:12px;border-radius:9px;background:color-mix(in srgb,var(--bg) 20%,transparent);overflow:hidden;margin:10px 0}
+.timer i{display:block;height:100%;background:var(--sun);width:100%}
+.bigscore{font:700 clamp(54px,10vw,84px) Fredoka;color:var(--sun);text-align:center;line-height:1}
+</style>
+
+<style>
+.helpbtn{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:30;border:0;border-radius:999px;background:var(--sun);color:#141a3a;font:700 20px Fredoka;padding:14px 22px;min-height:58px;box-shadow:0 6px 0 #c99700,0 10px 24px rgba(0,0,0,.25)}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);z-index:40;background:var(--card);border-left:3px solid var(--line);transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column}
+.drawer.open{transform:none}
+.dhead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;background:var(--sun);color:#141a3a}
+.dhead h2{font-size:24px}
+.dbody{padding:16px;overflow-y:auto;flex:1}
+.dtabs{display:flex;gap:8px;margin-bottom:14px}
+.dtab2{flex:1;border:3px solid var(--line);background:var(--card);border-radius:14px;padding:8px;min-height:48px;font-weight:800;font-size:16px}
+.dtab2.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chat{display:grid;gap:10px;margin:12px 0}
+.msg{padding:12px 16px;border-radius:16px;white-space:pre-wrap}
+.msg.me{background:var(--blue);color:#fff;justify-self:end;max-width:85%}
+.msg.bot{background:var(--soft)}
+textarea{width:100%;font:18px Nunito;padding:12px;border-radius:14px;border:3px solid var(--line);background:var(--bg);color:var(--ink);min-height:70px}
+.toast{position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:50;display:grid;gap:8px;pointer-events:none}
+.toast div{background:var(--ink);color:var(--bg);padding:10px 20px;border-radius:999px;font-weight:800;animation:pop .25s;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast div b{color:var(--sun)}
+.foot{color:var(--mute);font-size:13px;text-align:center;margin-top:40px}
+</style>
+<div class="toast" id="toast" aria-live="polite"></div>
+<button class="helpbtn" id="helpbtn" aria-label="Open help">? Help</button>
+<aside class="drawer" id="drawer" aria-label="Help">
+  <div class="dhead"><h2>Need help?</h2><button class="btn ghost sm" id="dclose">Close</button></div>
+  <div class="dbody" id="dbody"></div>
+</aside>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>window.COURSE={units:[],addUnit(u){this.units.push(u);this.units.sort((a,b)=>a.num-b.num)}};</script>
+<script src="content-u2.js"></script>
+<script>
+{
+/* ---------------- utilities ---------------- */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function tex(t,display){try{return katex.renderToString(t,{throwOnError:false,displayMode:!!display})}catch(e){return '<code>'+esc(t)+'</code>'}}
+function fmt(t){
+  if(t==null)return '';
+  const parts=String(t).split(/(?<!\\)\$/);
+  return parts.map((p,i)=>i%2?tex(p):p.replace(/\\\$/g,'$').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')).join('');
+}
+const sid=id=>'s'+id.replace('.','-');
+
+/* ---------------- index course ---------------- */
+const UNITS=COURSE.units, SEC={}, QB={}, SECS=[];
+function reg(q,s,id,extra){q.id=id;q._sec=s.id;Object.assign(q,extra||{});QB[id]=q;return q}
+UNITS.forEach(u=>u.sections.forEach(s=>{
+  SEC[s.id]=s;s.unit=u;SECS.push(s);s.pool=[];s.tagLesson={};
+  s.lessons.forEach((l,i)=>l.check.forEach((q,j)=>{reg(q,s,s.id+'|L'+i+'|'+j);s.pool.push(q);if(q.tag&&s.tagLesson[q.tag]==null)s.tagLesson[q.tag]=i}));
+  (s.guided||[]).forEach((g,i)=>g.steps.forEach((q,j)=>reg(q,s,s.id+'|G'+i+'|'+j,{tag:q.tag||'Guided: '+g.title})));
+  (s.interactive||[]).forEach((g,i)=>g.steps.forEach((q,j)=>reg(q,s,s.id+'|I'+i+'|'+j,{tag:q.tag||'Practice: '+g.title})));
+  (s.independent||[]).forEach((p,i)=>{reg(p,s,s.id+'|P'+i,{q:p.problem,ex:p.steps.join(' → ')});s.pool.push(p)});
+  (s.quiz||[]).forEach((q,i)=>{reg(q,s,s.id+'|Q'+i);s.pool.push(q)});
+}));
+
+/* ---------------- state & saving ---------------- */
+const KEY='pcq-progress-v1';
+const DEF=()=>({v:1,xp:0,day:null,days:0,lessons:{},guided:{},inter:{},indep:{},quiz:{},mastery:{},final:null,tags:{},missed:{},right:0,total:0,run:0,bestRun:0,badges:[],acts:[],last:'home',updated:0});
+let S=DEF();
+try{const raw=localStorage.getItem(KEY);if(raw)S=Object.assign(DEF(),JSON.parse(raw))}catch(e){}
+let db=null,uid=null,saveTimer=null,saving=false,pending=false,syncNote='Saved on this device';
+function save(){
+  S.updated=Date.now();
+  try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
+  clearTimeout(saveTimer);saveTimer=setTimeout(cloudSave,1500);
+}
+async function cloudSave(){
+  if(!db||!uid)return;
+  if(saving){pending=true;return}
+  saving=true;
+  try{await db.doc('data/users/'+uid+'/progress').set({state:JSON.stringify(S)});syncNote='Progress saved to your account'}
+  catch(e){syncNote='Saved on this device (account save unavailable)'}
+  saving=false;setFoot();
+  if(pending){pending=false;cloudSave()}
+}
+(async()=>{
+  try{
+    const user=await claude.use('user');db=await claude.use('db');
+    if(user&&db){uid=await user.id();
+      if(uid){const snap=await db.doc('data/users/'+uid+'/progress').get();
+        if(snap.exists){const d=snap.data();const remote=JSON.parse(d.state||'{}');
+          if((remote.updated||0)>(S.updated||0)){S=Object.assign(DEF(),remote);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){};render()}}
+        syncNote='Progress saved to your account';setFoot();
+        if(S.updated)cloudSave();
+      }}
+  }catch(e){}
+})();
+function setFoot(){const f=$('#foot');if(f)f.textContent=syncNote}
+
+/* ---------------- XP, streaks, badges ---------------- */
+const BADGES=[
+  ['first','First Step','Finish your first lesson'],['run5','Hot Hand','5 right in a row'],['run10','Unstoppable','10 right in a row'],
+  ['days3','3-Day Streak','Study 3 days in a row'],['comeback','Comeback','Fix a question you missed before'],
+  ['blitz','Blitz Champ','Score 90%+ on a quiz round'],['master','Section Master','Pass a mastery check'],['champ','Unit 2 Champion','Pass the final assessment']];
+const lvl=()=>1+Math.floor(S.xp/250);
+function toast(h){const t=$('#toast');const d=document.createElement('div');d.innerHTML=h;t.appendChild(d);setTimeout(()=>d.remove(),2400)}
+function touchDay(){const t=today();if(S.day===t)return;const y=new Date();y.setDate(y.getDate()-1);
+  const ys=y.getFullYear()+'-'+String(y.getMonth()+1).padStart(2,'0')+'-'+String(y.getDate()).padStart(2,'0');
+  S.days=S.day===ys?S.days+1:1;S.day=t;if(S.days>=3)badge('days3')}
+function xp(n,why){if(!n)return;const before=lvl();S.xp+=n;touchDay();toast('<b>+'+n+' XP</b> '+esc(why||''));stats();save()}
+function badge(id){if(!S.badges.includes(id))S.badges.push(id)}
+function act(text){S.acts.unshift({t:text,d:today()});S.acts=S.acts.slice(0,8)}
+function record(q,ok,first){
+  S.total++;if(ok&&first)S.right++;
+  const t=q.tag||'General',k=q._sec+' · '+t;S.tags[k]=S.tags[k]||{r:0,w:0};
+  S.tags[k][ok&&first?'r':'w']++;
+  if(ok&&first){S.run++;S.bestRun=Math.max(S.bestRun,S.run);if(S.run===5){badge('run5');xp(10,'5 in a row!')}if(S.run===10){badge('run10');xp(20,'10 in a row!')}
+    if(S.missed[q.id]){delete S.missed[q.id];badge('comeback');xp(15,'Comeback: fixed a missed question')}}
+  else{S.run=0;if(!ok||!first)S.missed[q.id]=1}
+  touchDay();save();stats();
+}
+function stats(){$('#stats').innerHTML=`<span class="chip"><b>${S.xp}</b> XP</span><span class="chip">🔥 <b>${S.days||0}</b> day${S.days===1?'':'s'}</span>`}
+
+/* ---------------- graphs ---------------- */
+const GC=['#2b59ff','#2b59ff','#ff4f6d','#e09a00','#17a35a'];let gid=0;
+function step(r){const raw=r/8,p=Math.pow(10,Math.floor(Math.log10(raw)));for(const m of[1,2,5,10])if(m*p>=raw)return m*p;return 10*p}
+function graph(g){
+  const W=320,H=g.small?170:230,P=g.small?10:26,[x0,x1]=g.x,[y0,y1]=g.y,id='c'+(gid++);
+  const X=x=>P+(x-x0)/(x1-x0)*(W-2*P),Y=y=>H-P-(y-y0)/(y1-y0)*(H-2*P);
+  let s=`<defs><clipPath id="${id}"><rect x="${P}" y="${P}" width="${W-2*P}" height="${H-2*P}"/></clipPath></defs>`;
+  const sx=step(x1-x0),sy=step(y1-y0);
+  for(let x=Math.ceil(x0/sx)*sx;x<=x1;x+=sx)s+=`<line x1="${X(x)}" x2="${X(x)}" y1="${P}" y2="${H-P}" stroke="currentColor" stroke-opacity=".09"/>`;
+  for(let y=Math.ceil(y0/sy)*sy;y<=y1;y+=sy)s+=`<line y1="${Y(y)}" y2="${Y(y)}" x1="${P}" x2="${W-P}" stroke="currentColor" stroke-opacity=".09"/>`;
+  if(y0<=0&&y1>=0)s+=`<line x1="${P}" x2="${W-P}" y1="${Y(0)}" y2="${Y(0)}" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/>`;
+  if(x0<=0&&x1>=0)s+=`<line y1="${P}" y2="${H-P}" x1="${X(0)}" x2="${X(0)}" stroke="currentColor" stroke-opacity=".55" stroke-width="1.5"/>`;
+  if(!g.small){const ay=(y0<=0&&y1>=0)?Y(0):H-P,ax=(x0<=0&&x1>=0)?X(0):P;
+    for(let x=Math.ceil(x0/sx)*sx;x<=x1;x+=sx)if(Math.abs(x)>1e-9)s+=`<text x="${X(x)}" y="${Math.min(H-4,ay+12)}" font-size="9" text-anchor="middle" fill="currentColor" opacity=".7">${+x.toFixed(2)}</text>`;
+    for(let y=Math.ceil(y0/sy)*sy;y<=y1;y+=sy)if(Math.abs(y)>1e-9)s+=`<text x="${Math.max(10,ax-4)}" y="${Y(y)+3}" font-size="9" text-anchor="end" fill="currentColor" opacity=".7">${+y.toFixed(2)}</text>`}
+  if(g.asym!=null)s+=`<line x1="${P}" x2="${W-P}" y1="${Y(g.asym)}" y2="${Y(g.asym)}" stroke="#ff4f6d" stroke-dasharray="5 4" stroke-width="1.5"/>`;
+  (g.fns||[]).forEach(f=>{let d='',pen=false;const lo=y0-(y1-y0)*2,hi=y1+(y1-y0)*2;
+    for(let i=0;i<=240;i++){const x=x0+(x1-x0)*i/240,y=f.f(x);if(!isFinite(y)||y<lo||y>hi){pen=false;continue}d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true}
+    s+=`<path d="${d}" fill="none" stroke="${GC[f.c||1]}" stroke-width="3" stroke-linecap="round" clip-path="url(#${id})"/>`});
+  (g.pts||[]).forEach(p=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="${GC[1]}" stroke="#fff" stroke-width="1.5"/>`);
+  (g.pts2||[]).forEach(p=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="${GC[2]}" stroke="#fff" stroke-width="1.5"/>`);
+  const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.cap||'graph')}">${s}</svg>`;
+  return g.small?svg:`<figure class="gfig">${svg}${g.cap?`<figcaption>${fmt(g.cap)}</figcaption>`:''}</figure>`;
+}
+
+/* ---------------- question widget ---------------- */
+let CUR=null;
+const PRAISE=['Nice work!','You got it!','Exactly right!','Great thinking!','Correct!','Nailed it!'];
+const OOPS=['Not quite. That’s okay!','Good try! Here’s how it works.','Almost! Let’s see why.'];
+function parseNum(v){v=String(v).trim().replace(/[,\s$%]/g,'').replace(/−/g,'-');if(!v)return NaN;
+  const f=v.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);if(f)return parseFloat(f[1])/parseFloat(f[2]);return Number(v)}
+function numOk(q,v){if(isNaN(v))return false;const a=q.a;let tol=q.tol;if(tol==null)tol=Number.isInteger(a)?1e-9:Math.max(Math.abs(a)*0.006,0.0051);return Math.abs(v-a)<=tol+1e-12}
+function answerText(q){if(q.type==='tf')return q.a?'True':'False';if(q.type==='num'){const a=q.a;return Number.isInteger(a)?String(a):String(+a.toFixed(4))}return q.g?'Graph '+'ABCD'[q.a]:fmt(q.c[q.a])}
+function hintsFor(q){const s=SEC[q._sec];if(q.h&&q.h.length)return q.h;
+  return['Read it again slowly. What is it asking you to find?','Formula that helps: '+(s.formulas[0]?'$'+s.formulas[0][1]+'$':'see the Formulas tab'),'Method: '+(q.ex||'').split('.')[0]+'.']}
+function QW(q,el,opt={}){
+  const mode=opt.mode||'learn';let tries=0,done=false,hl=0;
+  CUR={q,wrong:null};
+  const L='ABCD';let ans='';const letterOf={};
+  if(q.type==='mc'){const ord=q.noShuffle?q.c.map((_,i)=>i):shuffle(q.c.map((_,i)=>i));
+    ans=ord.map((i,pos)=>{letterOf[i]=L[pos];return `<button class="ans c${pos%4}${q.g?' gopt':''}" data-i="${i}"><span class="L">${L[pos]}</span>${q.g?graph(q.gopts[i]):`<span>${fmt(q.c[i])}</span>`}</button>`}).join('')}
+  else if(q.type==='tf')ans=`<button class="ans c1" data-i="1"><span class="L">T</span>True</button><button class="ans c0" data-i="0"><span class="L">F</span>False</button>`;
+  else ans=`<div class="numrow"><input inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer"><button class="btn chk">Check</button><span class="tip">You can type 2/3 or 0.67</span></div>`;
+  const aText=()=>q.g?'Graph '+letterOf[q.a]:answerText(q);
+  el.innerHTML=`<div class="qcard${mode==='blitz'?' big':''}"><div class="qtext">${fmt(q.q)}</div>${q.graph?graph(q.graph):''}<div class="qans">${ans}</div><div class="qfb" aria-live="polite"></div>
+    ${mode==='test'||mode==='blitz'||opt.noTools?'':`<div class="qtools"><button class="btn ghost sm hb">Hint</button><button class="btn ghost sm tb">Help me</button></div>`}</div>`;
+  const fb=$('.qfb',el);
+  function finish(ok,first,given){
+    done=true;$$('.ans',el).forEach(b=>b.disabled=true);const inp=$('input',el);if(inp)inp.disabled=true;
+    if(q.type!=='num'){const r=$$('.ans',el).find(b=>+b.dataset.i===(q.type==='tf'?(q.a?1:0):q.a));if(r){r.disabled=false;r.classList.add('right');r.style.pointerEvents='none'}}
+    if(ok){fb.innerHTML=`<div class="fb good"><strong>${PRAISE[Math.floor(Math.random()*PRAISE.length)]}</strong>${fmt(q.ex||'')}</div>`}
+    else{fb.innerHTML=`<div class="fb bad"><strong>${given==='show'?'Here’s how it works':OOPS[tries%3]}</strong>${given&&given!=='show'?'You answered '+given+'. ':''}The correct answer is <b>${aText()}</b>.<br>${fmt(q.ex||'')}</div>`}
+    if(!opt.noRecord)record(q,ok,first);
+    if(opt.xp!==false&&ok&&mode!=='blitz')xp(first?10:5,first?'Correct':'Correct on retry');
+    opt.onDone&&opt.onDone(ok,first);
+  }
+  function submit(v,label,btn){
+    if(done)return;
+    const ok=q.type==='num'?numOk(q,v):(q.type==='tf'?(v===1)===q.a:v===q.a);
+    if(ok)return finish(true,tries===0);
+    tries++;CUR.wrong=label;
+    if(mode==='test'||mode==='blitz'||tries>=2){if(btn)btn.classList.add('picked-wrong');return finish(false,false,label)}
+    if(btn){btn.disabled=true;btn.classList.add('picked-wrong')}
+    const why=(q.w&&q.w[v])||'';
+    fb.innerHTML=`<div class="fb bad"><strong>${OOPS[0]}</strong>${why?fmt(why)+'<br>':''}Hint: ${fmt(hintsFor(q)[Math.min(hl,2)])}<br><b>Try one more time.</b></div>`;hl++;
+    if(q.type==='num')$('input',el).select();
+  }
+  $$('.ans',el).forEach(b=>b.onclick=()=>{const i=+b.dataset.i;submit(i,q.type==='tf'?(i?'True':'False'):(q.g?'Graph '+letterOf[i]:fmt(q.c[i])),b)});
+  const chk=$('.chk',el);if(chk){const inp=$('input',el);const go=()=>{if(!inp.value.trim()){inp.focus();return}submit(parseNum(inp.value),esc(inp.value))};chk.onclick=go;inp.onkeydown=e=>{if(e.key==='Enter')go()}}
+  const hb=$('.hb',el);if(hb)hb.onclick=()=>{if(done)return;const hs=hintsFor(q);fb.innerHTML=`<div class="fb hint"><strong>Hint ${Math.min(hl,2)+1} of 3${['',': more help',': next step'][Math.min(hl,2)]}</strong>${fmt(hs[Math.min(hl,2)])}</div>`;hl=Math.min(hl+1,3);CUR={q,wrong:CUR.wrong}};
+  const tb=$('.tb',el);if(tb)tb.onclick=()=>{CUR={q,wrong:CUR.wrong};openHelp('tutor')};
+  const sb=$('.sb',el);if(sb)sb.onclick=()=>{if(!done)finish(false,false,'show')};
+  return{timeout(){if(!done){tries=1;finish(false,false,'nothing (time ran out)')}},get done(){return done}};
+}
+
+
+/* ---------------- router ---------------- */
+function go(r){if(location.hash==='#'+r)render();else location.hash=r}
+addEventListener('hashchange',render);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
+const OLD={mastery:'test',review:'fix',help:'',guided:'practice',quiz:'quiz'};
+function render(){
+  let h=location.hash.slice(1)||'home';const app=$('#app');CUR=null;
+  if(h!=='home')S.last=h;save();
+  const m=h.match(/^s(\d+)-(\d+)(?:-([a-z]+))?(?:-(\d+))?$/);
+  if(h==='home'||h==='unit-2')home(app);
+  else if(h==='unit-1')unit1(app);
+  else if(h==='fix')fixPage(app,null);
+  else if(h.startsWith('final'))finalPage(app,h.split('-')[1]||'');
+  else if(m&&SEC[m[1]+'.'+m[2]]){
+    const s=SEC[m[1]+'.'+m[2]];let t=m[3]||'',n=m[4];
+    if(t==='guided'&&n==null)t='practice';else if(t in OLD&&t!=='quiz'&&t!=='guided')t=OLD[t];
+    ({'':hub,learn:learnPage,practice:practicePage,guided:guidedPage,step:stepPage,own:ownPage,quiz:quizPage,test:testPage,fix:(a,s)=>fixPage(a,s)}[t]||hub)(app,s,n);
+  }else home(app);
+  stats();scrollTo(0,0);$('#drawer').classList.remove('open');
+}
+const back=(r,label)=>`<button class="back" data-go="${r}">← ${label}</button>`;
+
+/* ---------------- progress ---------------- */
+function lessonsDone(s){return s.lessons.every((l,i)=>S.lessons[s.id+'|'+i])}
+function practiced(s){return (s.guided||[]).some((g,i)=>S.guided[s.id+'|'+i])||(s.interactive||[]).some((g,i)=>S.inter[s.id+'|'+i])||(s.independent||[]).some((g,i)=>S.indep[s.id+'|'+i])}
+function starCount(s){return (lessonsDone(s)?1:0)+(practiced(s)&&S.quiz[s.id]!=null?1:0)+((S.mastery[s.id]||0)>=80?1:0)}
+const starsHTML=n=>`<span class="stars" aria-label="${n} of 3 stars">${'<b>★</b>'.repeat(n)}${'★'.repeat(3-n)}</span>`;
+function nextStep(){
+  for(const s of SECS){
+    const li=s.lessons.findIndex((l,i)=>!S.lessons[s.id+'|'+i]);if(li>=0)return{label:s.id+' '+s.title+': Lesson '+(li+1),route:sid(s.id)+'-learn-'+li};
+    if(!practiced(s))return{label:s.id+' '+s.title+': Practice',route:sid(s.id)+'-practice'};
+    if(S.quiz[s.id]==null)return{label:s.id+' '+s.title+': Quiz game',route:sid(s.id)+'-quiz'};
+    if((S.mastery[s.id]||0)<80)return{label:s.id+' '+s.title+': Test yourself',route:sid(s.id)+'-test'};
+  }
+  return{label:'Big final test',route:'final-test'};
+}
+const missedIn=s=>Object.keys(S.missed).map(id=>QB[id]).filter(q=>q&&(!s||q._sec===s.id)&&SEC[q._sec].pool.includes(q));
+
+/* ---------------- home ---------------- */
+function home(app){
+  const nx=nextStep(),miss=missedIn(null).length;
+  app.innerHTML=`<section class="hello"><h1>${S.xp?'Welcome back!':'Hi! Let’s learn.'}</h1><p>Next up: <b>${esc(nx.label)}</b></p><button class="btn sun huge" data-go="${nx.route}">Keep going ▶</button></section>
+  ${miss?`<button class="btn coral wide" style="margin-top:14px" data-go="fix">Fix my mistakes (${miss})</button>`:''}
+  <h2 class="h2">Pick a section</h2>
+  <div class="list">${SECS.map(s=>`<button class="li" data-go="${sid(s.id)}"><span class="num">${s.id}</span><span class="grow">${esc(s.title)}</span>${starsHTML(starCount(s))}</button>`).join('')}
+   <button class="li" data-go="final"><span class="num" style="background:var(--sun);color:#141a3a">★</span><span class="grow">Final review<span class="sub">All of Unit 2</span></span></button>
+   <button class="li" data-go="unit-1" style="opacity:.6"><span class="num">1</span><span class="grow">Unit 1<span class="sub">Coming soon</span></span></button></div>
+  <p class="small mute center" style="margin-top:22px">Earn 3 stars in a section: <b>Learn</b> it, <b>practice + play</b> the quiz, then <b>pass the test</b>.</p>
+  <p class="foot" id="foot">${esc(syncNote)}</p>`;
+}
+function unit1(app){app.innerHTML=`${back('home','Home')}<h1 class="title">Unit 1</h1><div class="box">Unit 1 is coming soon. When the notes are added, it will show up here.</div>`}
+
+/* ---------------- section hub ---------------- */
+function hub(app,s){
+  const done=lessonsDone(s),n=s.lessons.filter((l,i)=>S.lessons[s.id+'|'+i]).length,miss=missedIn(s).length,best=S.mastery[s.id]||0;
+  app.innerHTML=`${back('home','Home')}<h1 class="title">${s.id} ${esc(s.title)}</h1><p class="mute" style="margin:0">${esc(s.blurb)}</p>${starsHTML(starCount(s))}
+  <div class="big3">
+   <button class="tile t1" data-go="${sid(s.id)}-learn"><span class="n">1</span><span><b>Learn</b><span class="s">${s.lessons.length} short lessons</span></span>${done?'<span class="ok">Done ✓</span>':n?`<span class="ok">${n}/${s.lessons.length}</span>`:''}</button>
+   <button class="tile t2" data-go="${sid(s.id)}-practice"><span class="n">2</span><span><b>Practice</b><span class="s">Solve problems step by step</span></span>${practiced(s)?'<span class="ok">Started ✓</span>':''}</button>
+   <button class="tile t3" data-go="${sid(s.id)}-quiz"><span class="n">3</span><span><b>Quiz game</b><span class="s">Fast questions, points, streaks</span></span>${S.quiz[s.id]!=null?`<span class="ok">Best ${S.quiz[s.id]}%</span>`:''}</button>
+  </div>
+  <div class="row" style="margin-top:18px"><button class="btn good" data-go="${sid(s.id)}-test">Test yourself${best?' (best '+best+'%)':''}</button>${miss?`<button class="btn ghost" data-go="${sid(s.id)}-fix">Fix my mistakes (${miss})</button>`:''}</div>`;
+}
+
+/* ---------------- learn: slides ---------------- */
+const BIG=['formula','ex','graph','table','key','warn','sum','vars'];
+function makeSlides(l){
+  const out=[];let cur=[];
+  l.body.forEach(b=>{
+    if(b[0]==='vars'&&cur.length&&cur[cur.length-1][0]==='formula'){cur.push(b);return}
+    if(cur.some(x=>BIG.includes(x[0]))){out.push(cur);cur=[]}
+    cur.push(b);
+  });
+  if(cur.length)out.push(cur);
+  return out;
+}
+function blockHTML(b){
+  switch(b[0]){
+    case 'p':return `<p>${fmt(b[1])}</p>`;
+    case 'key':return `<div class="key">${fmt(b[1])}</div>`;
+    case 'formula':return `<div class="formula">${tex(b[1],true)}${b[2]?`<div class="cap">${fmt(b[2])}</div>`:''}</div>`;
+    case 'vars':return `<table class="vars">${b[1].map(v=>`<tr><td>${tex(v[0])}</td><td>${fmt(v[1])}</td></tr>`).join('')}</table>`;
+    case 'ex':return `<div class="ex"><h4>Example: ${fmt(b[1])}</h4><ol>${b[2].map((st,i)=>`<li class="${i?'hide':''}">${fmt(st)}</li>`).join('')}</ol></div>`;
+    case 'warn':return `<div class="warn">${fmt(b[1])}</div>`;
+    case 'sum':return `<div class="sum"><b>Remember:</b><ul>${b[1].map(x=>`<li>${fmt(x)}</li>`).join('')}</ul></div>`;
+    case 'graph':return graph(b[1]);
+    case 'table':return `<div class="scroll"><table class="dtab">${b[1].map(r=>`<tr>${r.map(c=>`<td>${fmt(c)}</td>`).join('')}</tr>`).join('')}</table></div>`;
+  }return '';
+}
+function learnPage(app,s,n){
+  if(n==null){
+    app.innerHTML=`${back(sid(s.id),s.id+' '+s.title)}<h1 class="title">Learn</h1><p class="mute">Pick a lesson. Each one takes about 3 minutes.</p>
+    <div class="list">${s.lessons.map((l,i)=>{const d=S.lessons[s.id+'|'+i];return `<button class="li${d?' done':''}" data-go="${sid(s.id)}-learn-${i}"><span class="num">${d?'✓':i+1}</span><span class="grow">${esc(l.t)}</span></button>`}).join('')}</div>`;return}
+  n=+n;const l=s.lessons[n];if(!l)return learnPage(app,s);
+  const slides=makeSlides(l),total=slides.length+l.check.length+1;let k=0;
+  function draw(){
+    const pct=Math.round(k/(total-1)*100);
+    app.innerHTML=`<div class="slidetop"><button class="back" data-go="${sid(s.id)}-learn" aria-label="Close lesson">✕</button><div class="bar"><i style="width:${pct}%"></i></div></div><div class="slide" id="sl"></div><div class="slidenav" id="nav"></div>`;
+    const sl=$('#sl'),nav=$('#nav');
+    if(k===0)sl.insertAdjacentHTML('afterbegin',`<div class="small mute" style="font-weight:800">Lesson ${n+1} of ${s.lessons.length}</div><h2 style="font-size:30px">${esc(l.t)}</h2>`);
+    if(k<slides.length){
+      sl.insertAdjacentHTML('beforeend',slides[k].map(blockHTML).join(''));
+      nav.innerHTML=`${k?'<button class="btn ghost" id="pv">Back</button>':''}<button class="btn" id="nx">Next</button>`;
+      const nx=$('#nx');
+      const upd=()=>{nx.textContent=$('.ex li.hide',sl)?'Show next step':'Next'};upd();
+      nx.onclick=()=>{const h=$('.ex li.hide',sl);if(h){h.classList.remove('hide');h.classList.add('new');upd()}else{k++;draw()}};
+    }else if(k<slides.length+l.check.length){
+      const q=l.check[k-slides.length];
+      sl.insertAdjacentHTML('beforeend',`<h2 style="font-size:24px">Your turn!</h2><div id="qq"></div>`);
+      nav.innerHTML=`<button class="btn ghost" id="pv">Back</button><button class="btn good" id="nx" disabled>Next</button>`;
+      QW(q,$('#qq'),{onDone(){$('#nx').disabled=false;$('#nx').focus()}});
+      $('#nx').onclick=()=>{k++;draw()};
+    }else{
+      const key=s.id+'|'+n;if(!S.lessons[key]){S.lessons[key]=1;xp(20,'Lesson done')}
+      const last=n>=s.lessons.length-1;
+      sl.innerHTML=`<div class="center"><div class="party">🎉</div><h2 style="font-size:32px;margin-top:10px">Lesson done!</h2><p class="mute" style="margin-top:8px">${last?'You finished all the lessons. Time to practice!':'Great job. Ready for the next one?'}</p></div>`;
+      nav.innerHTML=`<button class="btn ghost" data-go="${sid(s.id)}">Back</button><button class="btn good" data-go="${last?sid(s.id)+'-practice':sid(s.id)+'-learn-'+(n+1)}">${last?'Start practicing':'Next lesson'}</button>`;
+    }
+    const pv=$('#pv');if(pv)pv.onclick=()=>{k--;draw()};
+    scrollTo(0,0);
+  }
+  draw();
+}
+
+/* ---------------- practice ---------------- */
+function practicePage(app,s){
+  const step=[...(s.guided||[]).map((g,i)=>({t:g.title,r:'guided-'+i,d:S.guided[s.id+'|'+i],n:g.steps.length})),...(s.interactive||[]).map((g,i)=>({t:g.title,r:'step-'+i,d:S.inter[s.id+'|'+i],n:g.steps.length}))];
+  app.innerHTML=`${back(sid(s.id),s.id+' '+s.title)}<h1 class="title">Practice</h1>
+  <h2 class="h2" style="margin-top:12px">Step by step</h2><p class="mute small" style="margin-top:-6px">We solve it together, one small step at a time.</p>
+  <div class="list">${step.map((x,i)=>`<button class="li${x.d?' done':''}" data-go="${sid(s.id)}-${x.r}"><span class="num">${x.d?'✓':i+1}</span><span class="grow">${esc(x.t)}<span class="sub">${x.n} steps</span></span></button>`).join('')}</div>
+  <h2 class="h2">On your own</h2><p class="mute small" style="margin-top:-6px">Try it yourself. Hints are there if you need them.</p>
+  <div class="list">${(s.independent||[]).map((g,i)=>{const d=S.indep[s.id+'|'+i];return `<button class="li${d?' done':''}" data-go="${sid(s.id)}-own-${i}"><span class="num">${d?'✓':i+1}</span><span class="grow">Problem ${i+1}</span></button>`}).join('')}</div>`;
+}
+function guidedPage(app,s,n){const g=s.guided[+n];if(!g)return practicePage(app,s);stepPlayer(app,s,g,s.id+'|'+n,S.guided)}
+function stepPage(app,s,n){const g=(s.interactive||[])[+n];if(!g)return practicePage(app,s);stepPlayer(app,s,g,s.id+'|'+n,S.inter)}
+function stepPlayer(app,s,prob,key,store){
+  let k=0;
+  app.innerHTML=`${back(sid(s.id)+'-practice','Practice')}<div class="probcard">${fmt(prob.problem)}${prob.graph?graph(prob.graph):''}</div><div class="steps">${prob.steps.map(()=>'<i></i>').join('')}</div><div id="stp"></div><div class="slidenav" id="stnav"></div>`;
+  const bars=$$('.steps i',app);
+  function show(){
+    bars.forEach((b,i)=>b.className=i<k?'d':i===k?'c':'');
+    const box=$('#stp');box.innerHTML=`<div class="small mute" style="font-weight:800">Step ${k+1} of ${prob.steps.length}</div><div id="sq"></div>`;
+    QW(prob.steps[k],$('#sq'),{onDone(){
+      const nav=$('#stnav');k++;
+      if(k<prob.steps.length){nav.innerHTML='<button class="btn">Next step</button>';$('button',nav).onclick=()=>{nav.innerHTML='';show()};$('button',nav).focus()}
+      else{bars.forEach(b=>b.className='d');if(!store[key]){store[key]=1;xp(25,'Problem solved')}
+        nav.innerHTML=`<button class="btn ghost" id="again">Do it again</button><button class="btn good" data-go="${sid(s.id)}-practice">Done 🎉</button>`;
+        $('#again').onclick=()=>stepPlayer(app,s,prob,key,store)}
+    }});
+  }
+  show();
+}
+function ownPage(app,s,i){
+  i=+i;const q=(s.independent||[])[i];if(!q)return practicePage(app,s);const key=s.id+'|'+i;let shown=0,hl=0,peek=false;
+  app.innerHTML=`${back(sid(s.id)+'-practice','Practice')}<h2 style="font-size:24px;margin:8px 0">On your own: problem ${i+1}</h2><div id="iq"></div>
+   <div class="row"><button class="btn ghost sm" id="h">Hint</button><button class="btn ghost sm" id="ns">Show next step</button><button class="btn ghost sm" id="sol">Show answer</button></div><div id="extra"></div>
+   <div class="slidenav">${i<s.independent.length-1?`<button class="btn" data-go="${sid(s.id)}-own-${i+1}">Next problem</button>`:`<button class="btn good" data-go="${sid(s.id)}">All done</button>`}</div>`;
+  QW(q,$('#iq'),{xp:false,noTools:true,onDone(ok){if(ok&&!S.indep[key]){S.indep[key]=1;xp(peek?5:15,'Solved!')}}});
+  const ex=$('#extra');
+  $('#h').onclick=()=>{const hs=hintsFor(q);ex.innerHTML=`<div class="reveal"><b>Hint:</b> ${fmt(hs[Math.min(hl,2)])}</div>`;hl++};
+  $('#ns').onclick=()=>{peek=true;shown=Math.min(shown+1,q.steps.length);ex.innerHTML=`<div class="reveal"><ol>${q.steps.slice(0,shown).map(x=>`<li>${fmt(x)}</li>`).join('')}</ol></div>`};
+  $('#sol').onclick=()=>{peek=true;ex.innerHTML=`<div class="reveal"><ol>${q.steps.map(x=>`<li>${fmt(x)}</li>`).join('')}</ol><b>Answer: ${answerText(q)}</b></div>`};
+}
+
+/* ---------------- quiz game ---------------- */
+function blitz(p,pool,opt){
+  p.innerHTML=`<div class="blitz center"><h2 style="font-size:34px">${esc(opt.title)}</h2><p style="opacity:.85;margin:8px 0 18px">${pool.length} quick questions. Get points for right answers!</p>
+   <button class="btn sun huge" id="nt">Play ▶</button><button class="btn ghost sm" id="tt" style="margin-top:12px;background:transparent;color:inherit;box-shadow:none">Play with a timer instead</button></div>`;
+  $('#nt').onclick=()=>run(false);$('#tt').onclick=()=>run(true);
+  function run(timed){
+    let qs=shuffle(pool),i=0,score=0,streak=0,best=0,right=0;const missed=[],used=new Set(qs.map(q=>q.id));let timer=null;
+    function ask(){
+      clearInterval(timer);const q=qs[i];
+      p.innerHTML=`<div class="blitz"><div class="bhead"><span class="chip">${i+1} of ${qs.length}</span><span class="chip">Score ${score}</span>${streak>1?`<span class="chip">🔥 ${streak} in a row</span>`:''}</div>${timed?'<div class="timer"><i></i></div>':''}<div id="bq"></div><div class="row" id="bn" style="justify-content:center;margin-top:8px"></div></div>`;
+      const t0=Date.now();
+      const w=QW(q,$('#bq'),{mode:'blitz',onDone(ok){clearInterval(timer);
+        const secs=(Date.now()-t0)/1000;let pts=0;
+        if(ok){right++;streak++;best=Math.max(best,streak);pts=100+(timed?Math.max(0,Math.round(50*(1-secs/20))):0)+Math.min(100,20*(streak-1));score+=pts}else{streak=0;missed.push(q)}
+        const nav=$('#bn');nav.innerHTML=(ok?`<span class="chip" style="font-size:20px">+${pts}</span>`:'')+`<button class="btn sun" id="nx">${i<qs.length-1?'Next':'See my score'}</button>`;
+        if(!ok){const sim=SEC[q._sec].pool.find(x=>x.tag===q.tag&&!used.has(x.id));if(sim){const b=document.createElement('button');b.className='btn coral';b.textContent='Try one like it';b.onclick=()=>{used.add(sim.id);qs.splice(i+1,0,sim);i++;ask()};nav.prepend(b)}}
+        $('#nx').onclick=()=>{i++;i<qs.length?ask():done()};$('#nx').focus()}});
+      if(timed){const bar=$('.timer i',p);timer=setInterval(()=>{const f=1-(Date.now()-t0)/20000;bar.style.width=Math.max(0,f*100)+'%';if(f<=0){clearInterval(timer);w.timeout()}},100)}
+    }
+    function done(){
+      const pct=Math.round(right/qs.length*100);xp(Math.round(score/10)+30,'Quiz done');opt.onFinish&&opt.onFinish(pct);save();
+      p.innerHTML=`<div class="blitz center"><div style="opacity:.85;font-weight:800">Your score</div><div class="bigscore">${score}</div><p style="font-size:21px">${right} of ${qs.length} right</p><p style="opacity:.85">${pct>=90?'Amazing! 🌟':pct>=70?'Nice work! Try the ones you missed.':'Good try! Practice a bit, then play again.'}</p>
+       <div class="row" style="justify-content:center">${missed.length?'<button class="btn coral" id="rm">Try my '+missed.length+' misses</button>':''}<button class="btn sun" id="pa">Play again</button></div></div>`;
+      const rm=$('#rm');if(rm)rm.onclick=()=>blitz(p,missed,{title:'Try your misses'});$('#pa').onclick=()=>blitz(p,pool,opt);
+    }
+    ask();
+  }
+}
+function quizPage(app,s){app.innerHTML=back(sid(s.id),s.id+' '+s.title)+'<div id="bz" style="margin-top:8px"></div>';
+  blitz($('#bz'),s.quiz,{title:s.id+' Quiz game',onFinish(pct){S.quiz[s.id]=Math.max(S.quiz[s.id]||0,pct)}})}
+
+/* ---------------- question runs: test, fix, final ---------------- */
+function setRunner(p,qs,opt){
+  let i=0,right=0;const res=[];
+  function next(){
+    const q=qs[i];
+    p.innerHTML=`<div class="small mute" style="font-weight:800">Question ${i+1} of ${qs.length}</div><div class="steps">${qs.map((x,j)=>`<i class="${j<i?'d':j===i?'c':''}"></i>`).join('')}</div><div id="rq"></div><div class="slidenav" id="rn"></div>`;
+    QW(q,$('#rq'),{mode:opt.test?'test':'learn',xp:!opt.test,onDone(ok,first){const good=opt.test?ok:ok&&first;if(good)right++;res.push({q,ok:good});
+      const nav=$('#rn');nav.innerHTML=`<button class="btn">${i<qs.length-1?'Next':'See how I did'}</button>`;$('button',nav).onclick=()=>{i++;i<qs.length?next():opt.onFinish(res,right)};$('button',nav).focus()}});
+  }
+  next();
+}
+function weakList(res){
+  const t={};res.forEach(r=>{const k=r.q._sec+'|'+(r.q.tag||'General');t[k]=t[k]||{r:0,n:0};t[k].n++;if(r.ok)t[k].r++});
+  const weak=Object.entries(t).filter(([k,v])=>v.r<v.n);
+  if(!weak.length)return '<p class="center">You got everything. 🌟</p>';
+  return `<h3 style="margin:16px 0 8px">Let’s practice these:</h3><div class="list">${weak.map(([k])=>{const[sec,tag]=k.split('|'),s=SEC[sec],li=s.tagLesson[tag];
+    return `<button class="li" data-go="${sid(sec)}-learn${li!=null?'-'+li:''}"><span class="num">${esc(sec)}</span><span class="grow">${esc(tag)}<span class="sub">Tap to learn it again</span></span></button>`}).join('')}</div>`;
+}
+function testPage(app,s){
+  const best=S.mastery[s.id]||0;
+  app.innerHTML=`${back(sid(s.id),s.id+' '+s.title)}<h1 class="title">Test yourself</h1><div class="box"><p style="margin:0">8 questions. No hints this time.<br>Get <b>7 or more</b> right to earn your 3rd star ⭐</p>${best?`<p class="small mute" style="margin:8px 0 0">Your best: ${best}%</p>`:''}</div><button class="btn good huge" id="go">Start</button><div id="mc"></div>`;
+  $('#go').onclick=()=>{$('.box',app).remove();$('#go').remove();
+    setRunner($('#mc'),shuffle(s.pool).slice(0,8),{test:true,onFinish(res,r){const pct=Math.round(r/res.length*100),pass=pct>=80,was=(S.mastery[s.id]||0)>=80;
+      S.mastery[s.id]=Math.max(S.mastery[s.id]||0,pct);xp(pass&&!was?100:20,pass?'You passed!':'Test done');save();
+      $('#mc').innerHTML=`<div class="center"><div class="party">${pass?'🏆':'💪'}</div><h2 style="font-size:32px;margin:8px 0">You got ${r} of ${res.length}</h2><p class="mute">${pass?'You passed! 3rd star earned.':'Almost! Practice the topics below, then try again.'}</p></div>${weakList(res)}
+        <div class="slidenav"><button class="btn ghost" data-go="${sid(s.id)}-test">Try again</button><button class="btn" data-go="${sid(s.id)}">Back to ${s.id}</button></div>`}})};
+}
+function fixPage(app,s){
+  const qs=shuffle(missedIn(s)).slice(0,8);
+  app.innerHTML=`${back(s?sid(s.id):'home',s?s.id+' '+s.title:'Home')}<h1 class="title">Fix my mistakes</h1>${qs.length?'<p class="mute">These are questions you missed before. Get them right now to clear them!</p><div id="fx"></div>':'<div class="box">No mistakes to fix right now. 🌟</div>'}`;
+  if(qs.length)setRunner($('#fx'),qs,{onFinish(res,r){$('#fx').innerHTML=`<div class="center"><div class="party">✨</div><h2 style="font-size:30px;margin:8px 0">You fixed ${r} of ${res.length}!</h2></div><div class="slidenav"><button class="btn" data-go="${s?sid(s.id):'home'}">Done</button></div>`}});
+}
+function finalPage(app,tab){
+  const secs=SECS;
+  if(!tab){app.innerHTML=`${back('home','Home')}<h1 class="title">Final review</h1><p class="mute" style="margin:0">Everything from ${secs[0].id} to ${secs[secs.length-1].id}.</p>
+    <div class="big3"><button class="tile t1" data-go="final-formulas"><span class="n">1</span><span><b>Formula sheet</b><span class="s">All the rules in one place</span></span></button>
+    <button class="tile t2" data-go="final-mix"><span class="n">2</span><span><b>Practice mix</b><span class="s">Questions from every section</span></span></button>
+    <button class="tile t3" data-go="final-quiz"><span class="n">3</span><span><b>Quiz game</b><span class="s">Mixed fast questions</span></span></button></div>
+    <button class="btn good huge" style="margin-top:16px" data-go="final-test">Big final test${S.final?' (best '+S.final.pct+'%)':''}</button>`;return}
+  app.innerHTML=back('final','Final review')+'<div id="fp"></div>';const p=$('#fp');
+  if(tab==='formulas')p.innerHTML=`<h1 class="title">Formula sheet</h1>${secs.map(s=>`<div class="box"><h3>${s.id} ${esc(s.title)}</h3>${s.formulas.map(f=>`<div style="margin:10px 0"><div class="small mute">${esc(f[0])}</div>${tex(f[1],true)}</div>`).join('')}</div>`).join('')}`;
+  else if(tab==='mix'){const qs=shuffle(secs.flatMap(s=>shuffle(s.pool).slice(0,2)));setRunner(p,qs,{onFinish(res,r){xp(30,'Practice mix done');p.innerHTML=`<h2 class="center" style="font-size:30px">You got ${r} of ${res.length} on the first try</h2>${weakList(res)}`}})}
+  else if(tab==='quiz')blitz(p,shuffle(secs.flatMap(s=>shuffle(s.quiz).slice(0,2))),{title:'Unit 2 Quiz game'});
+  else if(tab==='test'){
+    p.innerHTML=`<h1 class="title">Big final test</h1><div class="box">${secs.length*3} questions, 3 from each section. No hints.<br>Get 80% or more to win the unit! 🏆</div><button class="btn good huge" id="go">Start</button>`;
+    $('#go').onclick=()=>setRunner(p,secs.flatMap(s=>shuffle(s.pool).slice(0,3)),{test:true,onFinish(res,r){const pct=Math.round(r/res.length*100);
+      S.final={pct,d:today()};xp(pct>=80?200:40,'Final test done');save();
+      const bySec=secs.map(s=>{const m=res.filter(x=>x.q._sec===s.id);return{s,r:m.filter(x=>x.ok).length,n:m.length}});
+      p.innerHTML=`<div class="center"><div class="party">${pct>=80?'🏆':'💪'}</div><h2 style="font-size:32px;margin:8px 0">${pct}%</h2><p class="mute">${pct>=80?'You won Unit 2!':'Good effort! Review the sections below, then try again.'}</p></div>
+       <h3 style="margin:16px 0 8px">How each section went</h3><div class="list">${bySec.map(x=>`<button class="li" data-go="${sid(x.s.id)}"><span class="num">${x.s.id}</span><span class="grow">${esc(x.s.title)}<span class="sub">${x.r} of ${x.n} right${x.r<x.n?' · tap to review':''}</span></span>${x.r===x.n?'<span class="stars"><b>✓</b></span>':''}</button>`).join('')}</div>
+       <div class="slidenav"><button class="btn ghost" data-go="final-test">Try again</button><button class="btn" data-go="home">Home</button></div>`}});
+  }
+}
+
+/* ---------------- help drawer ---------------- */
+let helpTabNow='hints',chat=[],sampleFn=null,abort=null;
+(async()=>{try{sampleFn=await claude.use('sample')}catch(e){}})();
+function curSec(){const h=location.hash.match(/^#s(\d+)-(\d+)/);return CUR&&CUR.q?SEC[CUR.q._sec]:(h?SEC[h[1]+'.'+h[2]]:null)}
+function openHelp(t){helpTabNow=t||helpTabNow;$('#drawer').classList.add('open');drawHelp();$('#dclose').focus()}
+$('#helpbtn').onclick=()=>openHelp(CUR&&CUR.q?'hints':helpTabNow);
+$('#dclose').onclick=()=>$('#drawer').classList.remove('open');
+addEventListener('keydown',e=>{if(e.key==='Escape')$('#drawer').classList.remove('open')});
+function drawHelp(){
+  const s=curSec(),q=CUR&&CUR.q,b=$('#dbody');
+  const tabs=[['hints','Hints'],['tutor','Ask'],['formulas','Rules']];
+  let body='';
+  if(helpTabNow==='hints'){
+    if(q){const hs=hintsFor(q);body=`<div class="reveal" style="margin:0 0 14px">${fmt(q.q)}</div>
+      ${hs.map((h,i)=>`<button class="btn ghost hl wide" data-i="${i}" style="margin:6px 0;justify-content:flex-start">${['Hint 1: a little clue','Hint 2: more help','Hint 3: what to do next'][i]||'Hint'}</button><div class="reveal hv" data-i="${i}" hidden>${fmt(h)}</div>`).join('')}
+      ${s&&s.lessons[s.tagLesson[q.tag]]!=null?`<p style="margin-top:14px"><a href="#${sid(s.id)}-learn-${s.tagLesson[q.tag]}">Go back to the lesson</a></p>`:''}`}
+    else body='<p>When you are on a question, tap <b>Help</b> to get hints for it.</p><p>You can also tap <b>Ask</b> to ask a question, or <b>Rules</b> to see the formulas.</p>';
+  }else if(helpTabNow==='formulas'){const list=s?[s]:SECS;body=list.map(x=>`<h3 style="font-size:19px;margin:12px 0 4px">${x.id} ${esc(x.title)}</h3>${x.formulas.map(f=>`<div style="margin:8px 0"><div class="small mute">${esc(f[0])}</div>${tex(f[1],true)}</div>`).join('')}`).join('')}
+  else{body=`<p class="small mute" style="margin-top:0">${sampleFn?'Ask anything. There are no silly questions!':'Tap a button for help.'}</p>
+    <div class="row">${['Explain it simpler','Show me the steps','Why was I wrong?','Show an example'].map(x=>`<button class="btn ghost sm qk">${x}</button>`).join('')}</div>
+    <div class="chat" id="chat"></div>
+    ${sampleFn?`<textarea id="ask" placeholder="Type your question…" aria-label="Your question"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="send">Ask</button><button class="btn ghost sm" id="clr">Start over</button></div>`:''}`}
+  b.innerHTML=`<div class="dtabs">${tabs.map(t=>`<button class="dtab2${t[0]===helpTabNow?' on':''}" data-t="${t[0]}">${t[1]}</button>`).join('')}</div>${body}`;
+  $$('[data-t]',b).forEach(x=>x.onclick=()=>{helpTabNow=x.dataset.t;drawHelp()});
+  $$('.hl',b).forEach(x=>x.onclick=()=>{$('.hv[data-i="'+x.dataset.i+'"]',b).hidden=false});
+  if(helpTabNow==='tutor'){drawChat();$$('.qk',b).forEach(x=>x.onclick=()=>ask(x.textContent));
+    if($('#send')){$('#send').onclick=()=>{const v=$('#ask').value.trim();if(v){$('#ask').value='';ask(v)}};$('#clr').onclick=()=>{chat=[];drawChat()};
+    $('#ask').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#send').click()}}}}
+}
+function drawChat(){const c=$('#chat');if(!c)return;c.innerHTML='';chat.forEach(m=>{const d=document.createElement('div');d.className='msg '+(m.role==='user'?'me':'bot');d.textContent=m.content;if(m.role!=='user')mathify(d);c.appendChild(d)})}
+function mathify(el){const t=el.textContent;el.innerHTML=t.split(/(?<!\\)\$/).map((p,i)=>i%2?tex(p):esc(p)).join('')}
+function context(){
+  const s=curSec(),q=CUR&&CUR.q;
+  let c=`You are a patient, encouraging precalculus tutor for a high school student who has a short attention span and sometimes struggles with math. Explain so simply that a 10-year-old could follow: tiny sentences, everyday words, and small numbered steps. Max 3 steps at a time. Never make the student feel bad. Prefer guiding questions and hints over just giving the final answer, unless they clearly ask for the answer. Keep replies under 100 words. Write math with $...$ inline LaTeX.`;
+  if(s)c+=`\nTopic: Section ${s.id} ${s.title}. Key formulas: ${s.formulas.map(f=>f[0]+': '+f[1]).join('; ')}. Common mistakes: ${s.mistakes.join(' ')}`;
+  if(q)c+=`\nCurrent question: ${q.q}${q.c?' Choices: '+q.c.join(' | '):''}\nCorrect answer: ${answerText(q).replace(/<[^>]+>/g,'')}. Teacher explanation: ${q.ex||''}${CUR.wrong?'\nThe student answered: '+String(CUR.wrong).replace(/<[^>]+>/g,''):''}`;
+  return c;
+}
+function offline(text){
+  const q=CUR&&CUR.q,s=curSec();
+  if(!q)return 'Open a question and I can help with it. For now: check the Formulas tab, and re-read the lesson for this section.'+(s?' Key idea: '+s.formulas[0][0]+'.':'');
+  if(/step/i.test(text))return 'Let’s break it down:\n'+hintsFor(q).map((h,i)=>(i+1)+'. '+h).join('\n');
+  if(/wrong/i.test(text))return (CUR.wrong?'You answered '+String(CUR.wrong).replace(/<[^>]+>/g,'')+'. ':'')+'Here’s the right way to think about it: '+(q.ex||'');
+  if(/similar|example/i.test(text)){const ex=s.lessons.flatMap(l=>l.body).find(b=>b[0]==='ex');return ex?'Here’s a similar example: '+ex[1]+'\n'+ex[2].map((x,i)=>(i+1)+'. '+x).join('\n'):q.ex}
+  if(/formula/i.test(text))return s.formulas.map(f=>f[0]+': $'+f[1]+'$').join('\n');
+  return 'Simpler version: '+(hintsFor(q)[0])+'\nThen: '+(q.ex||'');
+}
+async function ask(text){
+  chat.push({role:'user',content:text});drawChat();
+  const c=$('#chat'),d=document.createElement('div');d.className='msg bot';d.textContent='Thinking…';c.appendChild(d);d.scrollIntoView({block:'end'});
+  if(!sampleFn){const r=offline(text);chat.push({role:'assistant',content:r});drawChat();return}
+  try{if(abort)abort.abort();abort=new AbortController();
+    const msgs=[{role:'user',content:context()+'\n\nStudent: '+chat[0].content},...chat.slice(1)];
+    if(chat.length===1)msgs.splice(1);
+    const r=await sampleFn(msgs,{signal:abort.signal,cache:false,modelTier:'quick',onText:({text})=>{d.textContent=text;}});
+    chat.push({role:'assistant',content:r.text});drawChat();$('#chat').lastChild.scrollIntoView({block:'end'});
+  }catch(e){if(e&&e.code==='not_granted')sampleFn=null;const r=offline(text);chat.push({role:'assistant',content:(e&&e.code==='rate_limited'?'(The tutor is busy for a moment, so here’s built-in help.)\n':'')+r});drawChat()}
+}
+
+stats();render();
+}
+</script>
+</body>
+</html>
