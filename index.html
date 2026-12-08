@@ -121,6 +121,8 @@ main{max-width:720px;margin:0 auto;padding:24px max(4vw,16px) 120px}
 <style>
 .qcard{background:var(--card);border:3px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,24px);margin:12px 0}
 .qtext{font-size:21px;font-weight:800;margin-bottom:14px}
+.ctx{background:var(--soft);border-radius:14px;padding:12px 14px;margin-bottom:12px;overflow-x:auto}
+.ctx .dtab{margin:4px 0}
 .qans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .ans{display:flex;align-items:center;gap:10px;border:0;border-radius:16px;padding:14px;min-height:64px;color:#fff;font-weight:800;text-align:left;box-shadow:0 4px 0 rgba(0,0,0,.22);transition:transform .08s,opacity .2s}
 .ans:active{transform:translateY(3px)}
@@ -190,7 +192,9 @@ textarea{width:100%;font:18px Nunito;padding:12px;border-radius:14px;border:3px 
 </aside>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
-<script>window.COURSE={units:[],addUnit(u){this.units.push(u);this.units.sort((a,b)=>a.num-b.num)}};</script>
+<script>window.COURSE={units:[],tips:{},addUnit(u){this.units.push(u);this.units.sort((a,b)=>a.num-b.num)},addTips(id,t){this.tips[id]=Object.assign(this.tips[id]||{},t)},
+tbl(rows){return '<table class="dtab">'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+(/^[a-zA-Z]\(x\)$|^x$/.test(c)?'$'+c+'$':c)+'</td>').join('')+'</tr>').join('')+'</table>'}};</script>
+<script src="content-u1.js"></script>
 <script src="content-u2.js"></script>
 <script>
 {
@@ -213,8 +217,8 @@ function reg(q,s,id,extra){q.id=id;q._sec=s.id;Object.assign(q,extra||{});QB[id]
 UNITS.forEach(u=>u.sections.forEach(s=>{
   SEC[s.id]=s;s.unit=u;SECS.push(s);s.pool=[];s.tagLesson={};
   s.lessons.forEach((l,i)=>l.check.forEach((q,j)=>{reg(q,s,s.id+'|L'+i+'|'+j);s.pool.push(q);if(q.tag&&s.tagLesson[q.tag]==null)s.tagLesson[q.tag]=i}));
-  (s.guided||[]).forEach((g,i)=>g.steps.forEach((q,j)=>reg(q,s,s.id+'|G'+i+'|'+j,{tag:q.tag||'Guided: '+g.title})));
-  (s.interactive||[]).forEach((g,i)=>g.steps.forEach((q,j)=>reg(q,s,s.id+'|I'+i+'|'+j,{tag:q.tag||'Practice: '+g.title})));
+  (s.guided||[]).forEach((g,i)=>g.steps.forEach((q,j)=>reg(q,s,s.id+'|G'+i+'|'+j,{tag:q.tag||g.tag||'General'})));
+  (s.interactive||[]).forEach((g,i)=>g.steps.forEach((q,j)=>reg(q,s,s.id+'|I'+i+'|'+j,{tag:q.tag||g.tag||'General'})));
   (s.independent||[]).forEach((p,i)=>{reg(p,s,s.id+'|P'+i,{q:p.problem,ex:p.steps.join(' → ')});s.pool.push(p)});
   (s.quiz||[]).forEach((q,i)=>{reg(q,s,s.id+'|Q'+i);s.pool.push(q)});
 }));
@@ -294,9 +298,12 @@ function graph(g){
     for(let y=Math.ceil(y0/sy)*sy;y<=y1;y+=sy)if(Math.abs(y)>1e-9)s+=`<text x="${Math.max(10,ax-4)}" y="${Y(y)+3}" font-size="9" text-anchor="end" fill="currentColor" opacity=".7">${+y.toFixed(2)}</text>`}
   if(g.asym!=null)s+=`<line x1="${P}" x2="${W-P}" y1="${Y(g.asym)}" y2="${Y(g.asym)}" stroke="#ff4f6d" stroke-dasharray="5 4" stroke-width="1.5"/>`;
   (g.fns||[]).forEach(f=>{let d='',pen=false;const lo=y0-(y1-y0)*2,hi=y1+(y1-y0)*2;
-    for(let i=0;i<=240;i++){const x=x0+(x1-x0)*i/240,y=f.f(x);if(!isFinite(y)||y<lo||y>hi){pen=false;continue}d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true}
+    let py=null;for(let i=0;i<=480;i++){const x=x0+(x1-x0)*i/480,y=f.f(x);if(!isFinite(y)||y<lo||y>hi){pen=false;py=null;continue}if(py!=null&&Math.abs(y-py)>(y1-y0))pen=false;d+=(pen?'L':'M')+X(x).toFixed(1)+' '+Y(y).toFixed(1);pen=true;py=y}
     s+=`<path d="${d}" fill="none" stroke="${GC[f.c||1]}" stroke-width="3" stroke-linecap="round" clip-path="url(#${id})"/>`});
   (g.pts||[]).forEach(p=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="${GC[1]}" stroke="#fff" stroke-width="1.5"/>`);
+  (g.vas||[]).forEach(v=>s+=`<line x1="${X(v)}" x2="${X(v)}" y1="${P}" y2="${H-P}" stroke="#ff4f6d" stroke-dasharray="5 4" stroke-width="1.5"/>`);
+  (g.holes||[]).forEach(p=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="var(--card)" stroke="${GC[1]}" stroke-width="2.5"/>`);
+  (g.labels||[]).forEach(p=>s+=`<text x="${X(p[0])}" y="${Y(p[1])-8}" font-size="12" font-weight="700" text-anchor="middle" fill="currentColor">${esc(p[2])}</text>`);
   (g.pts2||[]).forEach(p=>s+=`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="5" fill="${GC[2]}" stroke="#fff" stroke-width="1.5"/>`);
   const svg=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(g.cap||'graph')}">${s}</svg>`;
   return g.small?svg:`<figure class="gfig">${svg}${g.cap?`<figcaption>${fmt(g.cap)}</figcaption>`:''}</figure>`;
@@ -310,8 +317,10 @@ function parseNum(v){v=String(v).trim().replace(/[,\s$%]/g,'').replace(/−/g,'-
   const f=v.match(/^(-?\d*\.?\d+)\/(-?\d*\.?\d+)$/);if(f)return parseFloat(f[1])/parseFloat(f[2]);return Number(v)}
 function numOk(q,v){if(isNaN(v))return false;const a=q.a;let tol=q.tol;if(tol==null)tol=Number.isInteger(a)?1e-9:Math.max(Math.abs(a)*0.006,0.0051);return Math.abs(v-a)<=tol+1e-12}
 function answerText(q){if(q.type==='tf')return q.a?'True':'False';if(q.type==='num'){const a=q.a;return Number.isInteger(a)?String(a):String(+a.toFixed(4))}return q.g?'Graph '+'ABCD'[q.a]:fmt(q.c[q.a])}
-function hintsFor(q){const s=SEC[q._sec];if(q.h&&q.h.length)return q.h;
-  return['Read it again slowly. What is it asking you to find?','Formula that helps: '+(s.formulas[0]?'$'+s.formulas[0][1]+'$':'see the Formulas tab'),'Method: '+(q.ex||'').split('.')[0]+'.']}
+function tipFor(q){const s=SEC[q._sec];return (COURSE.tips[s.unit.id]||{})[q.tag]||null}
+function hintsFor(q){if(q.h&&q.h.length>=3)return q.h;const t=tipFor(q);
+  if(t)return q.h&&q.h.length?[...q.h,...t.h].slice(0,3):t.h;
+  const ex=String(q.ex||'').split(/(?<=[.!?])\s/)[0];return['Read the question slowly. What is it asking you to find?','Look at the Rules tab in Help for the formula from this section.','Start like this: '+ex]}
 function QW(q,el,opt={}){
   const mode=opt.mode||'learn';let tries=0,done=false,hl=0;
   CUR={q,wrong:null};
@@ -321,7 +330,7 @@ function QW(q,el,opt={}){
   else if(q.type==='tf')ans=`<button class="ans c1" data-i="1"><span class="L">T</span>True</button><button class="ans c0" data-i="0"><span class="L">F</span>False</button>`;
   else ans=`<div class="numrow"><input inputmode="decimal" autocomplete="off" aria-label="Your answer" placeholder="Your answer"><button class="btn chk">Check</button><span class="tip">You can type 2/3 or 0.67</span></div>`;
   const aText=()=>q.g?'Graph '+letterOf[q.a]:answerText(q);
-  el.innerHTML=`<div class="qcard${mode==='blitz'?' big':''}"><div class="qtext">${fmt(q.q)}</div>${q.graph?graph(q.graph):''}<div class="qans">${ans}</div><div class="qfb" aria-live="polite"></div>
+  el.innerHTML=`<div class="qcard${mode==='blitz'?' big':''}">${q.ctx?`<div class="ctx">${fmt(q.ctx)}</div>`:''}<div class="qtext">${fmt(q.q)}</div>${q.graph?graph(q.graph):''}<div class="qans">${ans}</div><div class="qfb" aria-live="polite"></div>
     ${mode==='test'||mode==='blitz'||opt.noTools?'':`<div class="qtools"><button class="btn ghost sm hb">Hint</button><button class="btn ghost sm tb">Help me</button></div>`}</div>`;
   const fb=$('.qfb',el);
   function finish(ok,first,given){
@@ -357,21 +366,21 @@ function QW(q,el,opt={}){
 function go(r){if(location.hash==='#'+r)render();else location.hash=r}
 addEventListener('hashchange',render);
 document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){e.preventDefault();go(b.dataset.go)}});
-const OLD={mastery:'test',review:'fix',help:'',guided:'practice',quiz:'quiz'};
+const OLD={mastery:'test',review:'fix',help:''};
+const UNIT=n=>UNITS.find(u=>u.num===+n);
 function render(){
   let h=location.hash.slice(1)||'home';const app=$('#app');CUR=null;
-  if(h!=='home')S.last=h;save();
-  const m=h.match(/^s(\d+)-(\d+)(?:-([a-z]+))?(?:-(\d+))?$/);
-  if(h==='home'||h==='unit-2')home(app);
-  else if(h==='unit-1')unit1(app);
-  else if(h==='fix')fixPage(app,null);
-  else if(h.startsWith('final'))finalPage(app,h.split('-')[1]||'');
-  else if(m&&SEC[m[1]+'.'+m[2]]){
-    const s=SEC[m[1]+'.'+m[2]];let t=m[3]||'',n=m[4];
-    if(t==='guided'&&n==null)t='practice';else if(t in OLD&&t!=='quiz'&&t!=='guided')t=OLD[t];
-    ({'':hub,learn:learnPage,practice:practicePage,guided:guidedPage,step:stepPage,own:ownPage,quiz:quizPage,test:testPage,fix:(a,s)=>fixPage(a,s)}[t]||hub)(app,s,n);
+  if(h==='unit-2')h='u2';if(h==='unit-1')h='u1';if(h==='fix')h='x2';if(h.startsWith('final'))h='f2'+(h.split('-')[1]?'-'+h.split('-')[1]:'');
+  if(h!=='home')S.last=h;
+  const m=h.match(/^s(\d+)-(\d+)(?:-([a-z]+))?(?:-(\d+))?$/),um=h.match(/^([ufx])(\d+)(?:-([a-z]+))?$/);
+  if(m&&SEC[m[1]+'.'+m[2]]){
+    const s=SEC[m[1]+'.'+m[2]];S.unit=s.unit.num;let t=m[3]||'',n=m[4];
+    if(t==='guided'&&n==null)t='practice';else if(t in OLD)t=OLD[t];
+    ({'':hub,learn:learnPage,practice:practicePage,guided:guidedPage,step:stepPage,own:ownPage,quiz:quizPage,test:testPage,fix:(a,s)=>fixPage(a,s,s.unit)}[t]||hub)(app,s,n);
+  }else if(um&&UNIT(um[2])){const u=UNIT(um[2]);S.unit=u.num;
+    if(um[1]==='u')unitPage(app,u);else if(um[1]==='f')finalPage(app,u,um[3]||'');else fixPage(app,null,u);
   }else home(app);
-  stats();scrollTo(0,0);$('#drawer').classList.remove('open');
+  save();stats();scrollTo(0,0);$('#drawer').classList.remove('open');
 }
 const back=(r,label)=>`<button class="back" data-go="${r}">← ${label}</button>`;
 
@@ -380,35 +389,43 @@ function lessonsDone(s){return s.lessons.every((l,i)=>S.lessons[s.id+'|'+i])}
 function practiced(s){return (s.guided||[]).some((g,i)=>S.guided[s.id+'|'+i])||(s.interactive||[]).some((g,i)=>S.inter[s.id+'|'+i])||(s.independent||[]).some((g,i)=>S.indep[s.id+'|'+i])}
 function starCount(s){return (lessonsDone(s)?1:0)+(practiced(s)&&S.quiz[s.id]!=null?1:0)+((S.mastery[s.id]||0)>=80?1:0)}
 const starsHTML=n=>`<span class="stars" aria-label="${n} of 3 stars">${'<b>★</b>'.repeat(n)}${'★'.repeat(3-n)}</span>`;
-function nextStep(){
-  for(const s of SECS){
+const unitStars=u=>u.sections.reduce((a,s)=>a+starCount(s),0);
+function nextStep(u){
+  for(const s of u.sections){
     const li=s.lessons.findIndex((l,i)=>!S.lessons[s.id+'|'+i]);if(li>=0)return{label:s.id+' '+s.title+': Lesson '+(li+1),route:sid(s.id)+'-learn-'+li};
     if(!practiced(s))return{label:s.id+' '+s.title+': Practice',route:sid(s.id)+'-practice'};
     if(S.quiz[s.id]==null)return{label:s.id+' '+s.title+': Quiz game',route:sid(s.id)+'-quiz'};
     if((S.mastery[s.id]||0)<80)return{label:s.id+' '+s.title+': Test yourself',route:sid(s.id)+'-test'};
   }
-  return{label:'Big final test',route:'final-test'};
+  return{label:'Unit '+u.num+' big final test',route:'f'+u.num+'-test'};
 }
-const missedIn=s=>Object.keys(S.missed).map(id=>QB[id]).filter(q=>q&&(!s||q._sec===s.id)&&SEC[q._sec].pool.includes(q));
+const missedIn=(s,u)=>Object.keys(S.missed).map(id=>QB[id]).filter(q=>q&&(s?q._sec===s.id:(!u||SEC[q._sec].unit===u))&&SEC[q._sec].pool.includes(q));
 
-/* ---------------- home ---------------- */
+/* ---------------- home & unit pages ---------------- */
 function home(app){
-  const nx=nextStep(),miss=missedIn(null).length;
-  app.innerHTML=`<section class="hello"><h1>${S.xp?'Welcome back!':'Hi! Let’s learn.'}</h1><p>Next up: <b>${esc(nx.label)}</b></p><button class="btn sun huge" data-go="${nx.route}">Keep going ▶</button></section>
-  ${miss?`<button class="btn coral wide" style="margin-top:14px" data-go="fix">Fix my mistakes (${miss})</button>`:''}
-  <h2 class="h2">Pick a section</h2>
-  <div class="list">${SECS.map(s=>`<button class="li" data-go="${sid(s.id)}"><span class="num">${s.id}</span><span class="grow">${esc(s.title)}</span>${starsHTML(starCount(s))}</button>`).join('')}
-   <button class="li" data-go="final"><span class="num" style="background:var(--sun);color:#141a3a">★</span><span class="grow">Final review<span class="sub">All of Unit 2</span></span></button>
-   <button class="li" data-go="unit-1" style="opacity:.6"><span class="num">1</span><span class="grow">Unit 1<span class="sub">Coming soon</span></span></button></div>
-  <p class="small mute center" style="margin-top:22px">Earn 3 stars in a section: <b>Learn</b> it, <b>practice + play</b> the quiz, then <b>pass the test</b>.</p>
+  const cur=UNIT(S.unit)||UNITS[UNITS.length-1],nx=nextStep(cur);
+  app.innerHTML=`<section class="hello"><h1>${S.xp?'Welcome back!':'Hi! Let’s learn.'}</h1><p>Next up in Unit ${cur.num}: <b>${esc(nx.label)}</b></p><button class="btn sun huge" data-go="${nx.route}">Keep going ▶</button></section>
+  <h2 class="h2">Pick a unit</h2>
+  <div class="big3">${UNITS.map((u,i)=>{const st=unitStars(u),max=u.sections.length*3;return `<button class="tile t${i%2?1:2}" data-go="u${u.num}"><span class="n">${u.num}</span><span><b>Unit ${u.num}</b><span class="s">${esc(u.title)} · ${u.sections.length} sections</span></span><span class="ok">★ ${st}/${max}</span></button>`}).join('')}</div>
   <p class="foot" id="foot">${esc(syncNote)}</p>`;
 }
-function unit1(app){app.innerHTML=`${back('home','Home')}<h1 class="title">Unit 1</h1><div class="box">Unit 1 is coming soon. When the notes are added, it will show up here.</div>`}
+function unitPage(app,u){
+  const miss=missedIn(null,u).length,nx=nextStep(u);
+  app.innerHTML=`${back('home','Home')}<h1 class="title">Unit ${u.num}</h1><p class="mute" style="margin:0 0 14px">${esc(u.title)}</p>
+  <button class="btn sun wide" data-go="${nx.route}">Keep going: ${esc(nx.label)} ▶</button>
+  ${miss?`<button class="btn coral wide" style="margin-top:12px" data-go="x${u.num}">Fix my mistakes (${miss})</button>`:''}
+  <h2 class="h2">Sections</h2>
+  <div class="list">${u.sections.map(s=>`<button class="li" data-go="${sid(s.id)}"><span class="num">${s.id}</span><span class="grow">${esc(s.title)}</span>${starsHTML(starCount(s))}</button>`).join('')}
+   <button class="li" data-go="f${u.num}"><span class="num" style="background:var(--sun);color:#141a3a">★</span><span class="grow">Unit ${u.num} final review<span class="sub">Everything in this unit</span></span></button></div>
+  <p class="small mute center" style="margin-top:22px">3 stars in a section: <b>Learn</b> it, <b>practice + play</b> the quiz, then <b>pass the test</b>.</p>`;
+}
+function unit1(app){home(app)}
 
 /* ---------------- section hub ---------------- */
 function hub(app,s){
   const done=lessonsDone(s),n=s.lessons.filter((l,i)=>S.lessons[s.id+'|'+i]).length,miss=missedIn(s).length,best=S.mastery[s.id]||0;
-  app.innerHTML=`${back('home','Home')}<h1 class="title">${s.id} ${esc(s.title)}</h1><p class="mute" style="margin:0">${esc(s.blurb)}</p>${starsHTML(starCount(s))}
+  app.innerHTML=`${back('u'+s.unit.num,'Unit '+s.unit.num)}<h1 class="title">${s.id} ${esc(s.title)}</h1><p class="mute" style="margin:0">${esc(s.blurb)}</p>${starsHTML(starCount(s))}
+  ${s.flag?`<div class="flag"><b>Note:</b> ${fmt(s.flag)}</div>`:''}
   <div class="big3">
    <button class="tile t1" data-go="${sid(s.id)}-learn"><span class="n">1</span><span><b>Learn</b><span class="s">${s.lessons.length} short lessons</span></span>${done?'<span class="ok">Done ✓</span>':n?`<span class="ok">${n}/${s.lessons.length}</span>`:''}</button>
    <button class="tile t2" data-go="${sid(s.id)}-practice"><span class="n">2</span><span><b>Practice</b><span class="s">Solve problems step by step</span></span>${practiced(s)?'<span class="ok">Started ✓</span>':''}</button>
@@ -575,30 +592,31 @@ function testPage(app,s){
       $('#mc').innerHTML=`<div class="center"><div class="party">${pass?'🏆':'💪'}</div><h2 style="font-size:32px;margin:8px 0">You got ${r} of ${res.length}</h2><p class="mute">${pass?'You passed! 3rd star earned.':'Almost! Practice the topics below, then try again.'}</p></div>${weakList(res)}
         <div class="slidenav"><button class="btn ghost" data-go="${sid(s.id)}-test">Try again</button><button class="btn" data-go="${sid(s.id)}">Back to ${s.id}</button></div>`}})};
 }
-function fixPage(app,s){
-  const qs=shuffle(missedIn(s)).slice(0,8);
-  app.innerHTML=`${back(s?sid(s.id):'home',s?s.id+' '+s.title:'Home')}<h1 class="title">Fix my mistakes</h1>${qs.length?'<p class="mute">These are questions you missed before. Get them right now to clear them!</p><div id="fx"></div>':'<div class="box">No mistakes to fix right now. 🌟</div>'}`;
-  if(qs.length)setRunner($('#fx'),qs,{onFinish(res,r){$('#fx').innerHTML=`<div class="center"><div class="party">✨</div><h2 style="font-size:30px;margin:8px 0">You fixed ${r} of ${res.length}!</h2></div><div class="slidenav"><button class="btn" data-go="${s?sid(s.id):'home'}">Done</button></div>`}});
+function fixPage(app,s,u){
+  const qs=shuffle(missedIn(s,u)).slice(0,8),home2=s?sid(s.id):'u'+u.num;
+  app.innerHTML=`${back(home2,s?s.id+' '+s.title:'Unit '+u.num)}<h1 class="title">Fix my mistakes</h1>${qs.length?'<p class="mute">These are questions you missed before. Get them right now to clear them!</p><div id="fx"></div>':'<div class="box">No mistakes to fix right now. 🌟</div>'}`;
+  if(qs.length)setRunner($('#fx'),qs,{onFinish(res,r){$('#fx').innerHTML=`<div class="center"><div class="party">✨</div><h2 style="font-size:30px;margin:8px 0">You fixed ${r} of ${res.length}!</h2></div><div class="slidenav"><button class="btn" data-go="${home2}">Done</button></div>`}});
 }
-function finalPage(app,tab){
-  const secs=SECS;
-  if(!tab){app.innerHTML=`${back('home','Home')}<h1 class="title">Final review</h1><p class="mute" style="margin:0">Everything from ${secs[0].id} to ${secs[secs.length-1].id}.</p>
-    <div class="big3"><button class="tile t1" data-go="final-formulas"><span class="n">1</span><span><b>Formula sheet</b><span class="s">All the rules in one place</span></span></button>
-    <button class="tile t2" data-go="final-mix"><span class="n">2</span><span><b>Practice mix</b><span class="s">Questions from every section</span></span></button>
-    <button class="tile t3" data-go="final-quiz"><span class="n">3</span><span><b>Quiz game</b><span class="s">Mixed fast questions</span></span></button></div>
-    <button class="btn good huge" style="margin-top:16px" data-go="final-test">Big final test${S.final?' (best '+S.final.pct+'%)':''}</button>`;return}
-  app.innerHTML=back('final','Final review')+'<div id="fp"></div>';const p=$('#fp');
+function finalPage(app,u,tab){
+  const secs=u.sections,F='f'+u.num;S.finals=S.finals||(S.final?{2:S.final}:{});const best=S.finals[u.num];
+  const per=secs.length>9?2:3;
+  if(!tab){app.innerHTML=`${back('u'+u.num,'Unit '+u.num)}<h1 class="title">Unit ${u.num} final review</h1><p class="mute" style="margin:0">Everything from ${secs[0].id} to ${secs[secs.length-1].id}.</p>
+    <div class="big3"><button class="tile t1" data-go="${F}-formulas"><span class="n">1</span><span><b>Formula sheet</b><span class="s">All the rules in one place</span></span></button>
+    <button class="tile t2" data-go="${F}-mix"><span class="n">2</span><span><b>Practice mix</b><span class="s">Questions from every section</span></span></button>
+    <button class="tile t3" data-go="${F}-quiz"><span class="n">3</span><span><b>Quiz game</b><span class="s">Mixed fast questions</span></span></button></div>
+    <button class="btn good huge" style="margin-top:16px" data-go="${F}-test">Big final test${best?' (best '+best.pct+'%)':''}</button>`;return}
+  app.innerHTML=back(F,'Unit '+u.num+' final review')+'<div id="fp"></div>';const p=$('#fp');
   if(tab==='formulas')p.innerHTML=`<h1 class="title">Formula sheet</h1>${secs.map(s=>`<div class="box"><h3>${s.id} ${esc(s.title)}</h3>${s.formulas.map(f=>`<div style="margin:10px 0"><div class="small mute">${esc(f[0])}</div>${tex(f[1],true)}</div>`).join('')}</div>`).join('')}`;
-  else if(tab==='mix'){const qs=shuffle(secs.flatMap(s=>shuffle(s.pool).slice(0,2)));setRunner(p,qs,{onFinish(res,r){xp(30,'Practice mix done');p.innerHTML=`<h2 class="center" style="font-size:30px">You got ${r} of ${res.length} on the first try</h2>${weakList(res)}`}})}
-  else if(tab==='quiz')blitz(p,shuffle(secs.flatMap(s=>shuffle(s.quiz).slice(0,2))),{title:'Unit 2 Quiz game'});
+  else if(tab==='mix'){const qs=shuffle(secs.flatMap(s=>shuffle(s.pool).slice(0,per===2?1:2)));setRunner(p,qs,{onFinish(res,r){xp(30,'Practice mix done');p.innerHTML=`<h2 class="center" style="font-size:30px">You got ${r} of ${res.length} on the first try</h2>${weakList(res)}`}})}
+  else if(tab==='quiz')blitz(p,shuffle(secs.flatMap(s=>shuffle(s.quiz).slice(0,per===2?1:2))),{title:'Unit '+u.num+' Quiz game'});
   else if(tab==='test'){
-    p.innerHTML=`<h1 class="title">Big final test</h1><div class="box">${secs.length*3} questions, 3 from each section. No hints.<br>Get 80% or more to win the unit! 🏆</div><button class="btn good huge" id="go">Start</button>`;
-    $('#go').onclick=()=>setRunner(p,secs.flatMap(s=>shuffle(s.pool).slice(0,3)),{test:true,onFinish(res,r){const pct=Math.round(r/res.length*100);
-      S.final={pct,d:today()};xp(pct>=80?200:40,'Final test done');save();
+    p.innerHTML=`<h1 class="title">Big final test</h1><div class="box">${secs.length*per} questions, ${per} from each section. No hints.<br>Get 80% or more to win the unit! 🏆</div><button class="btn good huge" id="go">Start</button>`;
+    $('#go').onclick=()=>setRunner(p,secs.flatMap(s=>shuffle(s.pool).slice(0,per)),{test:true,onFinish(res,r){const pct=Math.round(r/res.length*100);
+      if(!best||pct>best.pct)S.finals[u.num]={pct,d:today()};xp(pct>=80?200:40,'Final test done');save();
       const bySec=secs.map(s=>{const m=res.filter(x=>x.q._sec===s.id);return{s,r:m.filter(x=>x.ok).length,n:m.length}});
-      p.innerHTML=`<div class="center"><div class="party">${pct>=80?'🏆':'💪'}</div><h2 style="font-size:32px;margin:8px 0">${pct}%</h2><p class="mute">${pct>=80?'You won Unit 2!':'Good effort! Review the sections below, then try again.'}</p></div>
+      p.innerHTML=`<div class="center"><div class="party">${pct>=80?'🏆':'💪'}</div><h2 style="font-size:32px;margin:8px 0">${pct}%</h2><p class="mute">${pct>=80?'You won Unit '+u.num+'!':'Good effort! Review the sections below, then try again.'}</p></div>
        <h3 style="margin:16px 0 8px">How each section went</h3><div class="list">${bySec.map(x=>`<button class="li" data-go="${sid(x.s.id)}"><span class="num">${x.s.id}</span><span class="grow">${esc(x.s.title)}<span class="sub">${x.r} of ${x.n} right${x.r<x.n?' · tap to review':''}</span></span>${x.r===x.n?'<span class="stars"><b>✓</b></span>':''}</button>`).join('')}</div>
-       <div class="slidenav"><button class="btn ghost" data-go="final-test">Try again</button><button class="btn" data-go="home">Home</button></div>`}});
+       <div class="slidenav"><button class="btn ghost" data-go="${F}-test">Try again</button><button class="btn" data-go="u${u.num}">Back to Unit ${u.num}</button></div>`}});
   }
 }
 
@@ -610,17 +628,21 @@ function openHelp(t){helpTabNow=t||helpTabNow;$('#drawer').classList.add('open')
 $('#helpbtn').onclick=()=>openHelp(CUR&&CUR.q?'hints':helpTabNow);
 $('#dclose').onclick=()=>$('#drawer').classList.remove('open');
 addEventListener('keydown',e=>{if(e.key==='Escape')$('#drawer').classList.remove('open')});
+function exampleFor(q){const s=SEC[q._sec],li=s.tagLesson[q.tag];const order=li!=null?[s.lessons[li],...s.lessons]:s.lessons;
+  for(const l of order){const ex=l.body.find(b=>b[0]==='ex');if(ex)return ex}return null}
 function drawHelp(){
   const s=curSec(),q=CUR&&CUR.q,b=$('#dbody');
   const tabs=[['hints','Hints'],['tutor','Ask'],['formulas','Rules']];
   let body='';
   if(helpTabNow==='hints'){
-    if(q){const hs=hintsFor(q);body=`<div class="reveal" style="margin:0 0 14px">${fmt(q.q)}</div>
+    if(q){const hs=hintsFor(q),t=tipFor(q),ex=exampleFor(q);body=`${t?`<div class="key" style="font-size:17px;margin-bottom:12px"><b>What this is about:</b> ${fmt(t.s)}</div>`:''}
+      <div class="reveal" style="margin:0 0 12px">${q.ctx?fmt(q.ctx)+'<br>':''}${fmt(q.q)}</div>
       ${hs.map((h,i)=>`<button class="btn ghost hl wide" data-i="${i}" style="margin:6px 0;justify-content:flex-start">${['Hint 1: a little clue','Hint 2: more help','Hint 3: what to do next'][i]||'Hint'}</button><div class="reveal hv" data-i="${i}" hidden>${fmt(h)}</div>`).join('')}
-      ${s&&s.lessons[s.tagLesson[q.tag]]!=null?`<p style="margin-top:14px"><a href="#${sid(s.id)}-learn-${s.tagLesson[q.tag]}">Go back to the lesson</a></p>`:''}`}
-    else body='<p>When you are on a question, tap <b>Help</b> to get hints for it.</p><p>You can also tap <b>Ask</b> to ask a question, or <b>Rules</b> to see the formulas.</p>';
-  }else if(helpTabNow==='formulas'){const list=s?[s]:SECS;body=list.map(x=>`<h3 style="font-size:19px;margin:12px 0 4px">${x.id} ${esc(x.title)}</h3>${x.formulas.map(f=>`<div style="margin:8px 0"><div class="small mute">${esc(f[0])}</div>${tex(f[1],true)}</div>`).join('')}`).join('')}
-  else{body=`<p class="small mute" style="margin-top:0">${sampleFn?'Ask anything. There are no silly questions!':'Tap a button for help.'}</p>
+      ${ex?`<button class="btn ghost hl wide" data-i="ex" style="margin:6px 0;justify-content:flex-start">Show me an example like this</button><div class="reveal hv" data-i="ex" hidden><b>${fmt(ex[1])}</b><ol>${ex[2].map(x=>`<li>${fmt(x)}</li>`).join('')}</ol></div>`:''}
+      ${s&&s.tagLesson[q.tag]!=null?`<p style="margin-top:14px"><a href="#${sid(s.id)}-learn-${s.tagLesson[q.tag]}">Go back to the lesson about this</a></p>`:''}`}
+    else body='<p>When you are on a question, tap <b>Help</b> to get hints for that question.</p><p>Tap <b>Ask</b> for help in plain words, or <b>Rules</b> to see the formulas.</p>';
+  }else if(helpTabNow==='formulas'){const u=UNIT(S.unit)||UNITS[0];const list=s?[s]:u.sections;body=list.map(x=>`<h3 style="font-size:19px;margin:12px 0 4px">${x.id} ${esc(x.title)}</h3>${x.formulas.map(f=>`<div style="margin:8px 0"><div class="small mute">${esc(f[0])}</div>${tex(f[1],true)}</div>`).join('')}<p class="small"><b>Watch out:</b></p><ul class="small">${x.mistakes.map(m=>`<li>${fmt(m)}</li>`).join('')}</ul>`).join('')}
+  else{body=`<p class="small mute" style="margin-top:0">${sampleFn?'Tap a button or type your question. There are no silly questions!':'Tap a button and I’ll explain.'}</p>
     <div class="row">${['Explain it simpler','Show me the steps','Why was I wrong?','Show an example'].map(x=>`<button class="btn ghost sm qk">${x}</button>`).join('')}</div>
     <div class="chat" id="chat"></div>
     ${sampleFn?`<textarea id="ask" placeholder="Type your question…" aria-label="Your question"></textarea><div class="row" style="margin-top:8px"><button class="btn" id="send">Ask</button><button class="btn ghost sm" id="clr">Start over</button></div>`:''}`}
@@ -637,17 +659,21 @@ function context(){
   const s=curSec(),q=CUR&&CUR.q;
   let c=`You are a patient, encouraging precalculus tutor for a high school student who has a short attention span and sometimes struggles with math. Explain so simply that a 10-year-old could follow: tiny sentences, everyday words, and small numbered steps. Max 3 steps at a time. Never make the student feel bad. Prefer guiding questions and hints over just giving the final answer, unless they clearly ask for the answer. Keep replies under 100 words. Write math with $...$ inline LaTeX.`;
   if(s)c+=`\nTopic: Section ${s.id} ${s.title}. Key formulas: ${s.formulas.map(f=>f[0]+': '+f[1]).join('; ')}. Common mistakes: ${s.mistakes.join(' ')}`;
-  if(q)c+=`\nCurrent question: ${q.q}${q.c?' Choices: '+q.c.join(' | '):''}\nCorrect answer: ${answerText(q).replace(/<[^>]+>/g,'')}. Teacher explanation: ${q.ex||''}${CUR.wrong?'\nThe student answered: '+String(CUR.wrong).replace(/<[^>]+>/g,''):''}`;
+  if(q)c+=`\nCurrent question: ${q.ctx?plain(q.ctx)+' ':''}${q.q}${q.c?' Choices: '+q.c.join(' | '):''}\nCorrect answer: ${answerText(q).replace(/<[^>]+>/g,'')}. Teacher explanation: ${q.ex||''}${CUR.wrong?'\nThe student answered: '+String(CUR.wrong).replace(/<[^>]+>/g,''):''}`;
   return c;
 }
+const plain=t=>String(t||'').replace(/<br>/g,'\n').replace(/<[^>]+>/g,'').replace(/\*\*/g,'');
 function offline(text){
   const q=CUR&&CUR.q,s=curSec();
-  if(!q)return 'Open a question and I can help with it. For now: check the Formulas tab, and re-read the lesson for this section.'+(s?' Key idea: '+s.formulas[0][0]+'.':'');
-  if(/step/i.test(text))return 'Let’s break it down:\n'+hintsFor(q).map((h,i)=>(i+1)+'. '+h).join('\n');
-  if(/wrong/i.test(text))return (CUR.wrong?'You answered '+String(CUR.wrong).replace(/<[^>]+>/g,'')+'. ':'')+'Here’s the right way to think about it: '+(q.ex||'');
-  if(/similar|example/i.test(text)){const ex=s.lessons.flatMap(l=>l.body).find(b=>b[0]==='ex');return ex?'Here’s a similar example: '+ex[1]+'\n'+ex[2].map((x,i)=>(i+1)+'. '+x).join('\n'):q.ex}
-  if(/formula/i.test(text))return s.formulas.map(f=>f[0]+': $'+f[1]+'$').join('\n');
-  return 'Simpler version: '+(hintsFor(q)[0])+'\nThen: '+(q.ex||'');
+  if(!q){const sec=s||null;return sec?'This section is about '+sec.title+'.\nThe main rules:\n'+sec.formulas.map(f=>'• '+f[0]+': $'+f[1]+'$').join('\n')+'\n\nOpen a question and tap Help to get hints for it.':'Open a question and tap Help. I can give hints, explain it in simple words, or show an example.'}
+  const t=tipFor(q),hs=hintsFor(q);
+  if(/simpl/i.test(text))return (t?plain(t.s)+'\n\n':'')+'For this question: '+plain(hs[0])+'\n\nStill stuck? Tap "Show me the steps".';
+  if(/step/i.test(text))return 'Here’s how to do it, one step at a time:\n'+hs.map((h,i)=>(i+1)+'. '+plain(h)).join('\n')+'\n\nTry it now! If it still doesn’t work, tap "Why was I wrong?" after you answer.';
+  if(/wrong/i.test(text)){if(!CUR.wrong)return 'You haven’t picked a wrong answer yet, nice! Here’s a hint to stay on track:\n'+plain(hs[1]);
+    return 'You answered: '+plain(CUR.wrong)+'\nThe right answer: '+plain(answerText(q))+'\n\nWhy: '+plain(q.ex)+'\n\nA common mistake here: '+plain(s.mistakes[0])}
+  if(/example/i.test(text)){const ex=exampleFor(q);return ex?'Here’s an example like this one: '+plain(ex[1])+'\n'+ex[2].map((x,i)=>(i+1)+'. '+plain(x)).join('\n'):plain(q.ex)}
+  if(/formula|rule/i.test(text))return s.formulas.map(f=>f[0]+': $'+f[1]+'$').join('\n');
+  return (t?plain(t.s)+'\n\n':'')+plain(hs[0]);
 }
 async function ask(text){
   chat.push({role:'user',content:text});drawChat();

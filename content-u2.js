@@ -2,6 +2,8 @@
    COURSE.addUnit({...}) with the same shape, and add a <script> tag for it. */
 (function () {
   const G = (fns, o = {}) => Object.assign({ fns }, o);
+  const GT = COURSE.tbl([['x', '−2', '0', '1', '3', '4'], ['g(x)', '5', '1', '−2', '0', '3']]);
+  const HP = '$h(x)=\\begin{cases}2x+1,&x<0\\\\5,&x=0\\\\x^2,&x>0\\end{cases}$';
 
   COURSE.addUnit({
     id: 'u2',
@@ -83,7 +85,7 @@
         ],
         guided: [
           {
-            title: 'Rate of change from a table',
+            title: 'Rate of change from a table', tag: 'Concavity',
             problem: 'Use the table: $x$ = 0, 1, 2, 3 and $f(x)$ = 1, 2, 5, 10. Find the average rate of change on each interval and decide the concavity.',
             steps: [
               { q: 'What is the question asking for first?', type: 'mc', c: ['The rate of change between neighboring points', 'The y-intercept', 'The domain', 'The largest output'], a: 0, ex: 'We need the slope between each pair of neighboring points, then we compare those slopes.' },
@@ -96,7 +98,7 @@
         ],
         interactive: [
           {
-            title: 'Rewrite with exponent rules',
+            title: 'Rewrite with exponent rules', tag: 'Exponent rules',
             problem: 'Rewrite $27^{x/3}$ as $b^x$.',
             steps: [
               { q: 'Which rule turns $27^{x/3}$ into something simpler?', type: 'mc', c: ['Power of a power: $(27^{1/3})^x$', 'Product rule: $27^x\\cdot27^3$', 'Negative exponent', 'Subtract the exponents'], a: 0, ex: '$x/3=\\frac13\\cdot x$, so $27^{x/3}=(27^{1/3})^x$.' },
@@ -208,7 +210,7 @@
         ],
         guided: [
           {
-            title: 'Arithmetic: two terms given',
+            title: 'Arithmetic: two terms given', tag: 'Arithmetic formula',
             problem: 'The 5th and 9th terms of an arithmetic sequence are 2 and −14. Find the first term, an explicit rule, and $a_{11}$.',
             steps: [
               { q: 'What is the question really asking?', type: 'mc', c: ['Find d, then build the rule', 'Find the ratio r', 'Add 2 and −14', 'Graph the points'], a: 0, ex: 'Every arithmetic rule needs a starting term and $d$. We have terms, so first we find $d$.' },
@@ -221,7 +223,7 @@
             ],
           },
           {
-            title: 'Geometric: two terms given',
+            title: 'Geometric: two terms given', tag: 'Geometric formula',
             problem: 'The 2nd and 5th terms of a geometric sequence are 2 and 54. Find $r$, the first term, a rule, and $g_6$.',
             steps: [
               { q: 'First step?', type: 'mc', c: ['Divide the terms to find $r^{\\text{steps}}$', 'Subtract the terms', 'Average the terms', 'Multiply the terms'], a: 0, ex: 'Geometric means multiplying, so we divide the terms: $\\frac{g_5}{g_2}=r^{3}$.' },
@@ -234,7 +236,7 @@
         ],
         interactive: [
           {
-            title: 'Read it off the graph',
+            title: 'Read it off the graph', tag: 'Arithmetic formula',
             problem: 'A sequence graph shows the points (1, 12), (2, 9), (3, 6), (4, 3).',
             graph: G([], { pts: [[1, 12], [2, 9], [3, 6], [4, 3]], x: [0, 6], y: [-1, 13] }),
             steps: [
@@ -245,7 +247,7 @@
             ],
           },
           {
-            title: 'Geometric from a graph',
+            title: 'Geometric from a graph', tag: 'Geometric formula',
             problem: 'A sequence graph shows (1, 1), (4, 3), (7, 9).',
             graph: G([], { pts: [[1, 1], [4, 3], [7, 9]], x: [0, 9], y: [0, 11] }),
             steps: [
@@ -348,7 +350,7 @@
         ],
         guided: [
           {
-            title: 'Linear or exponential?',
+            title: 'Linear or exponential?', tag: 'Linear vs exponential',
             problem: 'A table shows $x$ = 0, 2, 4, 6 and $y$ = 3, 12, 48, 192. Decide the type and write the function.',
             steps: [
               { q: 'Are the $x$-steps equal?', type: 'mc', c: ['Yes, each step is 2', 'No'], a: 0, ex: 'Each step is +2, so we can compare.' },
@@ -361,7 +363,7 @@
         ],
         interactive: [
           {
-            title: 'Percent model',
+            title: 'Percent model', tag: 'Growth vs decay',
             problem: 'A town has 8,000 people and grows 3% per year.',
             steps: [
               { q: 'Starting value $a=$', type: 'num', a: 8000, ex: 'The population at year 0.' },
@@ -447,13 +449,13 @@
             ],
             check: [
               { q: '$n(x)=-7\\left(\\frac{\\pi}{4}\\right)^x$. What is $\\lim_{x\\to\\infty}n(x)$?', type: 'mc', c: ['0', '$\\infty$', '$-\\infty$', '−7'], a: 0, ex: '$\\pi/4\\approx0.785<1$: decay, so it goes to 0 on the right.', h: ['Is π/4 bigger or smaller than 1?', 'π/4 ≈ 0.785', 'Decay → right side goes to 0'], tag: 'End behavior' },
-              { q: 'Same $n(x)$: $\\lim_{x\\to-\\infty}n(x)=$', type: 'mc', c: ['$-\\infty$', '$\\infty$', '0'], a: 0, ex: 'Left side blows up, and $a=-7$ makes it head down: $-\\infty$.', tag: 'End behavior' },
+              { q: '$n(x)=-7\\left(\\frac{\\pi}{4}\\right)^x$. What is $\\lim_{x\\to-\\infty}n(x)$?', type: 'mc', c: ['$-\\infty$', '$\\infty$', '0'], a: 0, ex: 'Left side blows up, and $a=-7$ makes it head down: $-\\infty$.', tag: 'End behavior' },
             ],
           },
         ],
         guided: [
           {
-            title: 'Full analysis',
+            title: 'Full analysis', tag: 'Inc/dec & concavity',
             problem: 'Describe $f(x)=-3(0.6)^x$: increasing/decreasing, concavity, and both end-behavior limits.',
             graph: G([{ f: x => -3 * Math.pow(0.6, x), c: 1 }], { x: [-4, 5], y: [-12, 2], asym: 0 }),
             steps: [
@@ -468,7 +470,7 @@
         ],
         interactive: [
           {
-            title: 'Sketch from a description',
+            title: 'Sketch from a description', tag: 'End behavior',
             problem: 'As $x$ decreases without bound, the output decreases without bound. As $x$ increases without bound, the output gets close to 0.',
             steps: [
               { q: '$\\lim_{x\\to-\\infty}f(x)=$', type: 'mc', c: ['$-\\infty$', '0', '$\\infty$'], a: 0, ex: '"Decreases without bound" means $-\\infty$.' },
@@ -564,7 +566,7 @@
         ],
         guided: [
           {
-            title: 'Two moves in one',
+            title: 'Two moves in one', tag: 'Product property',
             problem: 'Rewrite $f(x)=5(3)^{x-2}$ in the form $a\\cdot b^x$.',
             steps: [
               { q: 'What is the problem in the exponent?', type: 'mc', c: ['There is a −2 added to x', 'x is multiplied', 'x is divided', 'Nothing'], a: 0, ex: 'We want the exponent to be just $x$, so we need to split off the −2.' },
@@ -577,7 +579,7 @@
         ],
         interactive: [
           {
-            title: 'Rewrite with a root',
+            title: 'Rewrite with a root', tag: 'Power property',
             problem: 'Rewrite $m(x)=7\\cdot16^{x/4}$ as $a\\cdot b^x$.',
             steps: [
               { q: 'The $x/4$ means…', type: 'mc', c: ['A 4th root of the base', 'Multiply the base by 4', 'Divide the answer by 4'], a: 0, ex: '$16^{x/4}=(16^{1/4})^x$.' },
@@ -586,7 +588,7 @@
             ],
           },
           {
-            title: 'Negative base flip',
+            title: 'Negative base flip', tag: 'Combining',
             problem: 'Which is equivalent to $p(x)=2^{-3x}$?',
             steps: [
               { q: 'First, move the $-3$ into the base: $2^{-3}=$', type: 'num', a: 0.125, ex: '$\\frac18=0.125$.' },
@@ -641,7 +643,7 @@
             check: [
               { q: '$y=1391(1.07)^m$ grows at what rate per minute?', type: 'mc', c: ['7%', '1.07%', '107%', '0.07%'], a: 0, ex: '$1.07-1=0.07=7\\%$.', tag: 'Read a model' },
               { q: '$y=4(0.5)^x+3$. Horizontal asymptote?', type: 'mc', c: ['$y=3$', '$y=0$', '$y=4$', '$y=7$'], a: 0, ex: '$k=3$.', tag: 'Read a model' },
-              { q: 'Same function: y-intercept?', type: 'num', a: 7, ex: '$a+k=4+3=7$.', tag: 'Read a model' },
+              { q: '$y=4(0.5)^x+3$. What is the y-intercept?', type: 'num', a: 7, ex: '$a+k=4+3=7$.', tag: 'Read a model' },
             ],
           },
           {
@@ -685,7 +687,7 @@
         ],
         guided: [
           {
-            title: 'Viral video model',
+            title: 'Viral video model', tag: 'Use a model',
             problem: 'Views: $y=2150(1.08)^m$, $m$ = minutes since posting, $0\\le m\\le180$.',
             steps: [
               { q: 'What does $0\\le m\\le180$ tell us?', type: 'mc', c: ['The model is only valid for the first 180 minutes', 'There are 180 views', 'It grows 180%', 'It stops at 180 people'], a: 0, ex: 'It is a domain restriction on time.' },
@@ -699,7 +701,7 @@
         ],
         interactive: [
           {
-            title: 'Followers by the day',
+            title: 'Followers by the day', tag: 'Change units',
             problem: 'An account grows 25% per week. At $t=0$ days it has 80 followers.',
             steps: [
               { q: 'Weekly growth factor $b=$', type: 'num', a: 1.25, ex: '$1+0.25$.' },
@@ -708,7 +710,7 @@
             ],
           },
           {
-            title: 'Regression output',
+            title: 'Regression output', tag: 'Regression',
             problem: 'ExpReg on site visitors gave $y=24.6(0.934)^m$, millions, $m$ months.',
             steps: [
               { q: 'Monthly percent decrease (1 decimal)?', type: 'num', a: 6.6, tol: 0.05, ex: '$1-0.934=0.066=6.6\\%$.' },
@@ -778,7 +780,7 @@
             ],
             check: [
               { q: 'Actual 52, predicted 55. Residual?', type: 'num', a: -3, ex: '$52-55=-3$.', tag: 'Residuals' },
-              { q: 'That residual means the model…', type: 'mc', c: ['Overestimated', 'Underestimated', 'Was exact'], a: 0, ex: 'Negative residual → predicted too high.', tag: 'Residuals' },
+              { q: 'The actual value was 52, but the model predicted 55. So the model…', type: 'mc', c: ['Overestimated', 'Underestimated', 'Was exact'], a: 0, ex: 'Negative residual → predicted too high.', tag: 'Residuals' },
             ],
           },
           {
@@ -799,7 +801,7 @@
         ],
         guided: [
           {
-            title: 'Linear model & residual',
+            title: 'Linear model & residual', tag: 'Residuals',
             problem: 'Population (billions) $t$ years since 1950. A calculator gives $P=2.42+0.077t$. The actual 1990 population was 5.32.',
             steps: [
               { q: 'What is $t$ for 1990?', type: 'num', a: 40, ex: '$1990-1950=40$.' },
@@ -810,7 +812,7 @@
             ],
           },
           {
-            title: 'Which model?',
+            title: 'Which model?', tag: 'Choose a model',
             problem: 'Table: $x$ = −2, 0, 2, 5, 7 and $g(x)$ = 0.5, 1, 2, 5.6, 11.3.',
             graph: G([], { pts: [[-2, 0.5], [0, 1], [2, 2], [5, 5.6], [7, 11.3]], x: [-3, 8], y: [-1, 12] }),
             steps: [
@@ -821,7 +823,7 @@
         ],
         interactive: [
           {
-            title: 'Residual in context',
+            title: 'Residual in context', tag: 'Residuals',
             problem: 'Sun angle model $a=-0.9h^2+10.8h+2.1$. At $h=4$ the actual angle was 31°.',
             steps: [
               { q: 'Predicted angle at $h=4$ (1 decimal)?', type: 'num', a: 30.9, tol: 0.05, ex: '$-0.9(16)+10.8(4)+2.1=-14.4+43.2+2.1=30.9$.' },
@@ -830,7 +832,7 @@
             ],
           },
           {
-            title: 'Judge the residual plot',
+            title: 'Judge the residual plot', tag: 'Residual plots',
             problem: 'An exponential model\'s residual plot is shown.',
             graph: G([], { pts: [[1, -1.2], [2, -0.3], [3, 0.5], [4, 0.9], [5, 0.9], [6, 0.4], [7, -0.4], [8, -1.3]], x: [0, 9], y: [-2, 2] }),
             steps: [
@@ -890,7 +892,7 @@
             ],
             check: [
               { q: '$f(x)=2x+3$ and $g(x)=x^2-1$. Find $f(g(2))$.', type: 'num', a: 9, ex: 'Inside: $g(2)=4-1=3$. Then $f(3)=2(3)+3=9$.', h: ['Start inside: find g(2).', 'g(2) = 2² − 1 = 3', 'Now find f(3) = 2(3) + 3'], tag: 'Evaluate compositions' },
-              { q: 'Same functions. Find $g(f(2))$.', type: 'num', a: 48, ex: 'Inside: $f(2)=7$. Then $g(7)=49-1=48$.', h: ['Now the inside is f.', 'f(2) = 2(2) + 3 = 7', 'g(7) = 7² − 1'], tag: 'Evaluate compositions' },
+              { q: '$f(x)=2x+3$ and $g(x)=x^2-1$. Find $g(f(2))$.', type: 'num', a: 48, ex: 'Inside: $f(2)=7$. Then $g(7)=49-1=48$.', h: ['Now the inside is f.', 'f(2) = 2(2) + 3 = 7', 'g(7) = 7² − 1'], tag: 'Evaluate compositions' },
               { q: 'To find $(h\\circ k)(5)$, what do you do FIRST?', type: 'mc', c: ['Find $k(5)$', 'Find $h(5)$', 'Multiply $h(5)\\cdot k(5)$', 'Add $h(5)+k(5)$'], a: 0, ex: '$(h\\circ k)(5)=h(k(5))$. $k$ is on the inside, so start there.', tag: 'Evaluate compositions' },
             ],
           },
@@ -907,7 +909,7 @@
             ],
             check: [
               { q: '$f(x)=x^2+2$ and $g(x)=x-4$. Which is $f(g(x))$?', type: 'mc', c: ['$x^2-8x+18$', '$x^2-2$', '$x^2+18$', '$x^2-8x+14$'], a: 0, ex: '$(x-4)^2+2=x^2-8x+16+2=x^2-8x+18$. ($x^2-2$ is $g(f(x))$.)', h: ['Replace x in f with (x − 4).', '(x − 4)² + 2', '(x − 4)² = x² − 8x + 16'], tag: 'Compose expressions' },
-              { q: 'Same functions. Which is $g(f(x))$?', type: 'mc', c: ['$x^2-2$', '$x^2-8x+18$', '$x^2+6$', '$x^2-4x+2$'], a: 0, ex: '$g(f(x))=(x^2+2)-4=x^2-2$.', tag: 'Compose expressions' },
+              { q: '$f(x)=x^2+2$ and $g(x)=x-4$. Which is $g(f(x))$?', type: 'mc', c: ['$x^2-2$', '$x^2-8x+18$', '$x^2+6$', '$x^2-4x+2$'], a: 0, ex: '$g(f(x))=(x^2+2)-4=x^2-2$.', tag: 'Compose expressions' },
               { q: '$f(x)=4x-5$. Which is $f(2a+1)$?', type: 'mc', c: ['$8a-1$', '$8a-5$', '$2a-4$', '$8a+4$'], a: 0, ex: '$4(2a+1)-5=8a+4-5=8a-1$.', tag: 'Compose expressions' },
             ],
           },
@@ -923,9 +925,9 @@
               ['key', 'If an inside answer is not an allowed input for the outside function (not in the table, off the graph, outside the domain), the composition is **not defined**.'],
             ],
             check: [
-              { q: 'Using the table ($g$: −2→5, 0→1, 1→−2, 3→0, 4→3), find $g(g(1))$.', type: 'num', a: 5, ex: '$g(1)=-2$, then $g(-2)=5$.', h: ['Inside: find 1 in the top row.', 'g(1) = −2', 'Now find g(−2)'], tag: 'Tables & piecewise' },
-              { q: 'Same table. $g(g(-2))$ is…', type: 'mc', c: ['Not defined', '5', '−2', '0'], a: 0, ex: '$g(-2)=5$, but 5 is not in the input row, so we cannot go on.', tag: 'Tables & piecewise' },
-              { q: 'With the piecewise $h$ above, find $h(g(4))$.', type: 'num', a: 9, ex: '$g(4)=3$. $3>0$ so use $x^2$: $h(3)=9$.', tag: 'Tables & piecewise' },
+              { ctx: GT, q: 'Use the table of $g$. Find $g(g(1))$.', type: 'num', a: 5, ex: '$g(1)=-2$, then $g(-2)=5$.', h: ['Inside: find 1 in the top row.', 'g(1) = −2', 'Now find g(−2)'], tag: 'Tables & piecewise' },
+              { ctx: GT, q: 'Use the table of $g$. What is $g(g(-2))$?', type: 'mc', c: ['Not defined', '5', '−2', '0'], a: 0, ex: '$g(-2)=5$, but 5 is not in the input row, so we cannot go on.', tag: 'Tables & piecewise' },
+              { ctx: GT+'<br>'+HP, q: 'Use the table of $g$ and the function $h$. Find $h(g(4))$.', type: 'num', a: 9, ex: '$g(4)=3$. $3>0$ so use $x^2$: $h(3)=9$.', tag: 'Tables & piecewise' },
             ],
           },
           {
@@ -941,7 +943,7 @@
             ],
             check: [
               { q: '$f(x)=x^2+3$ and $g(x)=\\sqrt{x-2}$. Domain of $f(g(x))$?', type: 'mc', c: ['$[2,\\infty)$', 'All real numbers', '$(2,\\infty)$', '$[0,\\infty)$'], a: 0, ex: '$f(g(x))=x+1$, but the inside $\\sqrt{x-2}$ needs $x\\ge2$. Domain $[2,\\infty)$.', h: ['Check the inside function first.', '√(x − 2) needs x − 2 ≥ 0', 'x ≥ 2, and 2 is allowed'], tag: 'Composite domain' },
-              { q: 'Same functions. Domain of $g(f(x))=\\sqrt{x^2+1}$?', type: 'mc', c: ['All real numbers', '$[1,\\infty)$', '$[-1,1]$', '$[0,\\infty)$'], a: 0, ex: '$x^2+1$ is always at least 1, so the square root always works.', tag: 'Composite domain' },
+              { q: '$f(x)=x^2+3$ and $g(x)=\\sqrt{x-2}$. What is the domain of $g(f(x))=\\sqrt{x^2+1}$?', type: 'mc', c: ['All real numbers', '$[1,\\infty)$', '$[-1,1]$', '$[0,\\infty)$'], a: 0, ex: '$x^2+1$ is always at least 1, so the square root always works.', tag: 'Composite domain' },
             ],
           },
           {
@@ -962,7 +964,7 @@
         ],
         guided: [
           {
-            title: 'Evaluate both orders',
+            title: 'Evaluate both orders', tag: 'Evaluate compositions',
             problem: '$f(x)=3x-4$ and $g(x)=x^2+2x-1$. Find $(g\\circ f)(1)$ and $(f\\circ g)(-3)$.',
             steps: [
               { q: 'What does $(g\\circ f)(1)$ mean?', type: 'mc', c: ['$g(f(1))$', '$f(g(1))$', '$g(1)\\cdot f(1)$', '$g(1)+f(1)$'], a: 0, ex: 'The function written closest to the input goes first: $g(f(1))$, so $f$ is inside.' },
@@ -973,7 +975,7 @@
             ],
           },
           {
-            title: 'Compose and find the domain',
+            title: 'Compose and find the domain', tag: 'Composite domain',
             problem: '$f(x)=\\dfrac{1}{x-1}$ and $g(x)=\\sqrt x$. Find $f(g(x))$ and $g(f(x))$ and state each domain.',
             steps: [
               { q: '$f(g(x))=$', type: 'mc', c: ['$\\dfrac{1}{\\sqrt x-1}$', '$\\sqrt{\\dfrac{1}{x-1}}$', '$\\dfrac{\\sqrt x}{x-1}$', '$\\dfrac{1}{\\sqrt{x-1}}$'], a: 0, ex: 'Replace the $x$ in $f$ with $\\sqrt x$.' },
@@ -984,7 +986,7 @@
             ],
           },
           {
-            title: 'Decompose a function',
+            title: 'Decompose a function', tag: 'Decomposition',
             problem: 'Find $f(x)$ and $g(x)$ so that $y=\\sqrt{x^2-5x}=f(g(x))$.',
             steps: [
               { q: 'What is the "inside chunk"?', type: 'mc', c: ['$x^2-5x$', '$\\sqrt x$', '$5x$', '$x^2$'], a: 0, ex: 'Everything under the square root is the chunk being worked on.' },
@@ -995,7 +997,7 @@
         ],
         interactive: [
           {
-            title: 'Exponential inside a composition',
+            title: 'Exponential inside a composition', tag: 'Evaluate compositions',
             problem: '$h(x)=2(3)^x$ and $k(x)=4-x$. Find $h(k(3))$ and $k(h(0))$.',
             steps: [
               { q: '$k(3)=$', type: 'num', a: 1, ex: '$4-3=1$.' },
@@ -1005,8 +1007,8 @@
             ],
           },
           {
-            title: 'Two tables',
-            problem: 'Tables: $f$: −2→3, −1→0, 0→4, 1→−2, 3→1, 5→0.   $g$: −2→5, 0→1, 1→−2, 3→0, 4→3.',
+            title: 'Two tables', tag: 'Tables & piecewise',
+            problem: COURSE.tbl([['x','−2','−1','0','1','3','5'],['f(x)','3','0','4','−2','1','0']])+'<br>'+GT,
             steps: [
               { q: '$f(g(0))$: first $g(0)=$', type: 'num', a: 1, ex: 'Read $g$ at 0: 1.' },
               { q: 'Then $f(1)=$', type: 'num', a: -2, ex: 'So $f(g(0))=-2$.' },
@@ -1015,7 +1017,7 @@
             ],
           },
           {
-            title: 'Build f(g(x))',
+            title: 'Build f(g(x))', tag: 'Compose expressions',
             problem: '$f(x)=2x^2$ and $g(x)=x+3$. Find $f(g(x))$.',
             steps: [
               { q: 'Substitute:', type: 'mc', c: ['$2(x+3)^2$', '$2x^2+3$', '$(2x+3)^2$', '$2x+3$'], a: 0, ex: 'Every $x$ in $f$ becomes $(x+3)$.' },
@@ -1028,15 +1030,15 @@
           { problem: '$f(x)=4x-1$ and $g(x)=x^2-3x+2$. Find $g(f(1))$.', type: 'num', a: 2, tip: 'Inside first.', h: ['f(1) = 4(1) − 1', 'f(1) = 3', 'g(3) = 9 − 9 + 2'], steps: ['$f(1)=3$', '$g(3)=9-9+2=2$'], tag: 'Evaluate compositions' },
           { problem: '$f(x)=x^2-2$ and $g(x)=\\sqrt{x+1}$. Which is $f(g(x))$ with its domain?', type: 'mc', c: ['$x-1$, domain $[-1,\\infty)$', '$x-1$, all real numbers', '$\\sqrt{x^2-1}$, domain $[1,\\infty)$', '$x+1$, domain $[-1,\\infty)$'], a: 0, tip: 'Simplify, but keep the inside function\'s restriction.', h: ['(√(x+1))² − 2', '= x + 1 − 2 = x − 1', 'Inside needs x + 1 ≥ 0'], steps: ['$f(g(x))=(\\sqrt{x+1})^2-2=x-1$', 'Inside: $x+1\\ge0\\Rightarrow x\\ge-1$', 'Domain $[-1,\\infty)$'], tag: 'Composite domain' },
           { problem: 'Decompose $y=(x^3+1)^2$ as $f(g(x))$.', type: 'mc', c: ['$g(x)=x^3+1$, $f(x)=x^2$', '$g(x)=x^2$, $f(x)=x^3+1$', '$g(x)=x^3$, $f(x)=x^2+1$', '$g(x)=x+1$, $f(x)=x^6$'], a: 0, tip: 'What is inside the parentheses?', h: ['Find the chunk in parentheses.', 'g(x) = x³ + 1', 'The chunk is squared'], steps: ['Chunk: $g(x)=x^3+1$', 'Then square it: $f(x)=x^2$'], tag: 'Decomposition' },
-          { problem: 'Using the table $g$: −2→5, 0→1, 1→−2, 3→0, 4→3, and $h(x)=x^2$ for $x>0$, $h(x)=2x+1$ for $x<0$, find $h(g(1))$.', type: 'num', a: -3, tip: 'Pick the right piece of h by checking the sign of the input.', h: ['g(1) = −2', '−2 < 0, use 2x + 1', '2(−2) + 1'], steps: ['$g(1)=-2$', '$-2<0$ → $h(-2)=2(-2)+1=-3$'], tag: 'Tables & piecewise' },
+          { problem: GT+'<br>'+HP+'<br>Find $h(g(1))$.', type: 'num', a: -3, tip: 'Pick the right piece of h by checking the sign of the input.', h: ['g(1) = −2', '−2 < 0, use 2x + 1', '2(−2) + 1'], steps: ['$g(1)=-2$', '$-2<0$ → $h(-2)=2(-2)+1=-3$'], tag: 'Tables & piecewise' },
         ],
         quiz: [
           { q: '$(f\\circ g)(x)$ means…', type: 'mc', c: ['$f(g(x))$', '$g(f(x))$', '$f(x)\\cdot g(x)$', '$f(x)+g(x)$'], a: 0, ex: 'f of g of x.', tag: 'Evaluate compositions' },
           { q: '$f(x)=x+5$, $g(x)=2x$. $f(g(3))=$', type: 'num', a: 11, ex: '$g(3)=6$, $f(6)=11$.', tag: 'Evaluate compositions' },
-          { q: 'Same functions. $g(f(3))=$', type: 'num', a: 16, ex: '$f(3)=8$, $g(8)=16$.', tag: 'Evaluate compositions' },
+          { q: '$f(x)=x+5$ and $g(x)=2x$. Find $g(f(3))$.', type: 'num', a: 16, ex: '$f(3)=8$, $g(8)=16$.', tag: 'Evaluate compositions' },
           { q: 'True or false: $f(g(x))$ always equals $g(f(x))$.', type: 'tf', a: false, ex: 'Composition is not commutative.', tag: 'Evaluate compositions' },
           { q: '$f(x)=x^2$, $g(x)=x-1$. $f(g(x))=$', type: 'mc', c: ['$(x-1)^2$', '$x^2-1$', '$x-1^2$', '$x^3-x^2$'], a: 0, ex: 'Replace $x$ in $f$ with $(x-1)$.', tag: 'Compose expressions' },
-          { q: '$g$: 0→1, 1→−2, 3→0. $g(g(3))=$', type: 'num', a: 1, ex: '$g(3)=0$, $g(0)=1$.', tag: 'Tables & piecewise' },
+          { ctx: GT, q: 'Use the table of $g$. Find $g(g(3))$.', type: 'num', a: 1, ex: '$g(3)=0$, $g(0)=1$.', tag: 'Tables & piecewise' },
           { q: 'Domain of $f(g(x))$ if $g(x)=\\sqrt x$ and $f(x)=x+7$?', type: 'mc', c: ['$[0,\\infty)$', 'All reals', '$(-7,\\infty)$', '$(0,\\infty)$'], a: 0, ex: 'The inside square root needs $x\\ge0$.', tag: 'Composite domain' },
           { q: '$y=(4x+1)^3$: a good choice for $g(x)$ is…', type: 'mc', c: ['$4x+1$', '$x^3$', '$4x$', '$(4x)^3$'], a: 0, ex: 'The inside chunk.', tag: 'Decomposition' },
           { q: '$h(x)=3(2)^x$, $k(x)=3-2x$. $h(k(2))=$ (fraction OK)', type: 'num', a: 1.5, ex: '$k(2)=-1$, $h(-1)=3\\cdot\\frac12=1.5$.', tag: 'Evaluate compositions' },
@@ -1045,3 +1047,35 @@
     ],
   });
 })();
+
+/* Help for each topic: s = plain-words explanation, h = 3 hints (small clue, more help, what to do next). */
+COURSE.addTips('u2', {
+  'Rate of change': { s: 'Rate of change means: how much does y change when x changes by 1? It is the same as slope.', h: ['Rate of change = change in y divided by change in x.', 'Find the two y-values first. Then subtract them. Then subtract the x-values the same way.', 'Use $\\dfrac{f(b)-f(a)}{b-a}$: top is (second y − first y), bottom is (second x − first x). Divide.'] },
+  'Concavity': { s: 'Concavity tells you if the slope is getting bigger (concave up, like a cup ∪) or smaller (concave down, like a frown ∩).', h: ['Look at the slopes from left to right. Are they getting bigger or smaller?', 'Bigger slopes (like −3, −1, 2) mean concave up. Smaller slopes (like 5, 2, −1) mean concave down.', 'Write the slopes in order, check if they go up or down, then pick concave up (going up) or concave down (going down).'] },
+  'Exponent rules': { s: 'Exponents count how many times you multiply. The rules are shortcuts for counting.', h: ['Is the base the same? Are you multiplying, dividing, or raising a power to a power?', 'Multiply same base → ADD exponents. Divide → SUBTRACT. Power of a power → MULTIPLY. Negative exponent → flip to a fraction.', 'Pick the one rule that matches, do the exponent math, then simplify the number.'] },
+  'Identify sequence': { s: 'Arithmetic = you ADD the same number each time. Geometric = you MULTIPLY by the same number each time.', h: ['Subtract each term from the next one. Are the answers all the same?', 'If subtracting gives the same number → arithmetic. If not, try dividing each term by the one before it.', 'Same difference → arithmetic (that number is d). Same ratio → geometric (that number is r). Neither → neither.'] },
+  'Arithmetic formula': { s: 'An arithmetic rule says: start at a term you know, then add d for every step you move.', h: ['First find d, the amount added each step.', 'd = (change in value) ÷ (number of steps between the two terms).', 'Plug into $a_n=a_k+(n-k)d$: use a term you know for $a_k$ and its position for k.'] },
+  'Geometric formula': { s: 'A geometric rule says: start at a term you know, then multiply by r for every step you move.', h: ['First find r, the number you multiply by each step.', 'Divide the two terms you know. That gives r to the power of (number of steps). Take a root to undo it.', 'Plug into $a_n=a_k\\cdot r^{n-k}$, then work out the power first and multiply last.'] },
+  'Sequence word problems': { s: 'Word problems hide a sequence. "Adds 3 each row" is arithmetic. "Grows by 40% each year" is geometric.', h: ['Is the story adding the same amount, or multiplying by the same amount?', 'Adding → arithmetic with that d. Multiplying → geometric with that r. Check if counting starts at 0 or 1.', 'Write the rule, then plug in the term number the question asks for.'] },
+  'Growth vs decay': { s: 'In $a\\cdot b^x$, if b is bigger than 1 it grows. If b is between 0 and 1 it shrinks (decays).', h: ['Look only at b, the number being raised to the power.', 'b > 1 → growth. 0 < b < 1 → decay. For percent: grow r% → b = 1 + r. Lose r% → b = 1 − r.', 'Turn the percent into a decimal first (6% = 0.06), then add it to 1 or subtract it from 1.'] },
+  'Linear vs exponential': { s: 'Linear = adds the same amount each step (a straight line). Exponential = multiplies by the same amount each step (a curve).', h: ['Check the x-steps are equal. Then look at how y changes.', 'Subtract neighbor y-values. Same answer → linear. If not, divide neighbor y-values. Same answer → exponential.', 'For linear the slope is the difference. For exponential the base is the ratio (if x jumps by 2, take a square root).'] },
+  'Write function': { s: 'To write $f(x)=a\\cdot b^x$ you need two things: the starting value a (when x = 0) and the base b (what you multiply by each step).', h: ['What is the y-value when x = 0? That is a.', 'Divide the two y-values to see what you multiplied by. If they are more than 1 step apart, take a root.', 'Put the numbers into $a\\cdot b^x$ and check by plugging in one of the points.'] },
+  'Exponential features': { s: 'Every $a\\cdot b^x$ graph crosses the y-axis at a, gets very close to y = 0 on one side, and never touches 0.', h: ['Put x = 0 in. What do you get?', 'Anything to the 0 power is 1, so $a\\cdot b^0=a$. The flat line it hugs is y = 0.', 'Use: y-intercept = a, asymptote y = 0, never crosses the x-axis.'] },
+  'Inc/dec & concavity': { s: 'For $a\\cdot b^x$: the sign of a decides the bend (a > 0 cup, a < 0 frown). Then b decides up or down.', h: ['Is a positive or negative? That tells you the concavity.', 'a > 0 → concave up. a < 0 → concave down. b > 1 rises, 0 < b < 1 falls, but a negative a flips it.', 'Decide concavity from a, then decide increasing/decreasing from b, flipping if a is negative.'] },
+  'End behavior': { s: 'End behavior means: what does y do when x goes super far right ($x\\to\\infty$) or super far left ($x\\to-\\infty$)?', h: ['Is b bigger than 1 or smaller than 1? Which side gets huge?', 'For b > 1 the right side gets huge and the left side goes to 0. For 0 < b < 1 it is the opposite.', 'The huge side goes to ∞ if a > 0 or −∞ if a < 0. The other side goes to 0.'] },
+  'Product property': { s: 'When the exponent is x plus or minus a number, you can split it: $b^{x+k}=b^k\\cdot b^x$.', h: ['Is there a + or − with the x in the exponent?', 'Split it: $b^{x+k}=b^k\\cdot b^x$. Then work out $b^k$ as a plain number.', 'Multiply that number by whatever was already in front. That is your new a.'] },
+  'Power property': { s: 'When x is multiplied or divided in the exponent, move that number into the base: $b^{cx}=(b^c)^x$.', h: ['Is x multiplied (like 2x) or divided (like x/3) in the exponent?', 'Multiplied → raise the base to that power. Divided by c → take the c-th root of the base.', 'Work out the new base as a number, then write $a\\cdot(\\text{new base})^x$.'] },
+  'Combining': { s: 'Some problems need two rules: first split off the + or −, then move the multiplier into the base.', h: ['What makes the exponent not just x? List each thing.', 'Use the product property for + or −, the power property for × or ÷, and flip the base for a negative.', 'Do one move at a time, then multiply all the numbers in front together.'] },
+  'Read a model': { s: 'In $y=a\\cdot b^x+k$: a is the start, b is what you multiply by each period, k shifts it up or down (and is the asymptote).', h: ['Which part of the model is the question asking about: a, b, or k?', 'Growth rate = b − 1 (as a percent). y-intercept = a + k. Asymptote = k.', 'Find the number in the model, then do that small step (subtract 1, add, or read it).'] },
+  'Use a model': { s: 'Using a model means plugging in a time to get an amount, or finding the time that gives an amount.', h: ['Are you given the time (plug it in) or the amount (solve for time)?', 'Plug in: make sure the units match (hours → minutes?). Solve: graph both sides on a calculator and use intersect.', 'Type the model into the calculator and either evaluate it or intersect it with the target amount.'] },
+  'Change units': { s: 'If the model counts weeks but you want days, the exponent must still count weeks. So use t/7.', h: ['What unit does the model use now? What unit do you want?', 'Smaller new unit (weeks → days): divide the exponent (t/7), which is a root of b. Bigger new unit (months → years): multiply (12t), which is b to a power.', 'Write the new exponent, or work out the new base with a calculator.'] },
+  'Regression': { s: 'Regression is the calculator finding the curve that fits the data best. You read a and b from it.', h: ['What does b mean in this model?', 'b < 1 means it drops (1 − b) as a percent each period. b > 1 means it grows (b − 1).', 'Turn b into a percent change, or plug the model into the calculator to predict.'] },
+  'Choose a model': { s: 'Linear = same difference. Quadratic = same second difference (or goes up then down). Exponential = same ratio.', h: ['Find the differences between neighbor y-values.', 'Same first differences → linear. Same second differences → quadratic. Same ratios → exponential.', 'Do the test that works, or use the story: fixed amount → linear, fixed percent → exponential, turns around → quadratic.'] },
+  'Residuals': { s: 'A residual is how far off the model was: actual minus predicted.', h: ['First find what the model predicts by plugging in x.', 'Residual = actual − predicted. A negative residual means the model guessed too high.', 'Subtract (actual − predicted), then say overestimate (negative) or underestimate (positive).'] },
+  'Residual plots': { s: 'A residual plot shows the leftover errors. Random dots = good model. A pattern = bad model.', h: ['Do the dots make a shape (curve, U, fan), or are they random?', 'Random scatter above and below → appropriate. Any clear pattern → not appropriate.', 'Decide pattern or no pattern, then pick appropriate (no pattern) or not appropriate (pattern).'] },
+  'Evaluate compositions': { s: 'f(g(3)) means: do g first, then feed that answer into f. Inside first!', h: ['Which function is on the inside? Do that one first.', 'Plug the number into the inside function. Write down the answer.', 'Now plug that answer into the outside function.'] },
+  'Compose expressions': { s: 'f(g(x)) means: in the rule for f, replace every x with the whole g(x), in parentheses.', h: ['Which function is outside? Write its rule.', 'Replace every x in that rule with (inside function), using parentheses.', 'Expand any squares like $(x-4)^2=x^2-8x+16$, then combine like terms.'] },
+  'Tables & piecewise': { s: 'With tables, look up the inside first, then look up that answer for the outside. If it is not in the table, it is not defined.', h: ['Find the inside value in the top row of the table.', 'Read the number under it. Now look that number up for the outside function.', 'For piecewise functions, check which piece the input belongs to (less than, equal, or more than) before plugging in.'] },
+  'Composite domain': { s: 'The domain is every x that works in BOTH steps: the inside function and then the outside function.', h: ['Is there a square root or a fraction anywhere?', 'Square roots need the inside ≥ 0. Fractions need the bottom ≠ 0. Check the inside function first.', 'Write the allowed x-values in interval notation. Do it before simplifying.'] },
+  'Decomposition': { s: 'Decomposition is working backwards: find the inside chunk g(x), then whatever is done to it is f(x).', h: ['Look for a chunk inside parentheses, under a root, or inside | |.', 'That chunk is g(x). Now replace the chunk with x to get f(x).', 'Check: plug g into f and make sure you get the original function back.'] },
+});
