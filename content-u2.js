@@ -9,7 +9,7 @@
     id: 'u2',
     num: 2,
     title: 'Exponential & Linear Change',
-    blurb: 'Sequences, exponential functions, rewriting exponentials, modeling, choosing the best model, and composition of functions.',
+    blurb: 'Sequences, exponential functions, rewriting exponentials, modeling, choosing the best model, composition, and inverse functions.',
     sections: [
       /* ============================ 2.0 ============================ */
       {
@@ -1044,6 +1044,163 @@
           { q: '$h(x)=3(2)^x$, $k(x)=3-2x$. $h(k(2))=$ (fraction OK)', type: 'num', a: 1.5, ex: '$k(2)=-1$, $h(-1)=3\\cdot\\frac12=1.5$.', tag: 'Evaluate compositions' },
         ],
       },
+
+      /* ============================ 2.8 ============================ */
+      {
+        id: '2.8',
+        title: 'Inverse Functions',
+        blurb: 'Undoing a function: swapping x and y, reflecting over y = x, and finding inverse equations.',
+        formulas: [
+          ['Notation', 'f^{-1}(x)'],
+          ['Swap', 'f(a)=b \\iff f^{-1}(b)=a'],
+          ['Points', '(a,b)\\to(b,a)'],
+          ['Graph', '\\text{reflect over } y=x'],
+          ['Check', 'f(f^{-1}(x))=f^{-1}(f(x))=x'],
+        ],
+        mistakes: [
+          '$f^{-1}(x)$ is NOT $\\dfrac{1}{f(x)}$. The $-1$ means "inverse", not "flip the fraction".',
+          'Forgetting to SWAP $x$ and $y$ before solving.',
+          'For rational inverses: moving $y$ terms the wrong way, or forgetting to factor out $y$.',
+          'Checking only one composition. BOTH $f(g(x))$ and $g(f(x))$ must equal $x$.',
+        ],
+        lessons: [
+          {
+            t: 'What an inverse does',
+            body: [
+              ['p', 'An **inverse function** runs a function backwards. It takes the output and gives back the input.'],
+              ['formula', 'f(a)=b \\iff f^{-1}(b)=a', 'From your notes: if $f(3)=5$ then $f^{-1}(5)=3$'],
+              ['key', 'To make an inverse: **swap** every input and output. The point $(a,b)$ becomes $(b,a)$.'],
+              ['ex', 'From a table', ['$f$: $x$ = 1, 3, 6, 10 and $y$ = 4, 0, −2, 7.', 'Swap the rows: $f^{-1}$ has $x$ = 4, 0, −2, 7 and $y$ = 1, 3, 6, 10.', 'So $f^{-1}(0)=3$, because $f(3)=0$.']],
+              ['warn', '$f^{-1}$ does not mean $\\frac1f$. It is a name for "the inverse of $f$".'],
+            ],
+            check: [
+              { q: '$f(4)=-7$. What is $f^{-1}(-7)$?', type: 'num', a: 4, ex: 'Swap: the inverse sends $-7$ back to $4$.', tag: 'Inverse pairs' },
+              { q: 'The point $(2,-3)$ is on $f$. Which point is on $f^{-1}$?', type: 'mc', c: ['$(-3,2)$', '$(2,3)$', '$(-2,3)$', '$(3,-2)$'], a: 0, ex: 'Swap x and y.', tag: 'Inverse pairs' },
+            ],
+          },
+          {
+            t: 'When does an inverse exist?',
+            body: [
+              ['p', 'From your notes: a function is **invertible** if each output comes from only ONE input.'],
+              ['key', 'Easy test: if the graph goes only up (or only down) the whole time, it is invertible. If it turns around, some y-values get hit twice, so it is NOT invertible.'],
+              ['graph', G([{ f: x => x * x * x + 2, c: 1 }, { f: x => x * x * x - 2 * x, c: 2 }], { x: [-2.5, 2.5], y: [-5, 7], cap: 'Blue $x^3+2$: always increasing, invertible. Pink $x^3-2x$: turns around, not invertible.' })],
+              ['p', 'You can **restrict the domain** to keep just one piece that only goes one way.'],
+              ['ex', '$f(x)=x^2$', ['$f(2)=4$ and $f(-2)=4$. Two inputs give 4, so not invertible.', 'Keep only the right half: domain $[0,\\infty)$.', 'Now it only increases, so it is invertible there.']],
+            ],
+            check: [
+              { q: 'Which function is invertible on all real numbers?', type: 'mc', c: ['$f(x)=x^3+1$', '$f(x)=x^2$', '$f(x)=|x|$', '$f(x)=x^2-4x$'], a: 0, ex: '$x^3+1$ always increases. The others turn around.', tag: 'Invertible' },
+              { q: 'To make $f(x)=(x-2)^2$ invertible, restrict the domain to…', type: 'mc', c: ['$[2,\\infty)$', '$[0,\\infty)$', '$(-\\infty,0]$', 'all reals'], a: 0, ex: 'The turn is at $x=2$. Keep one side of it.', tag: 'Invertible' },
+            ],
+          },
+          {
+            t: 'Graphs of inverses',
+            body: [
+              ['key', 'The graph of $f^{-1}$ is the graph of $f$ **reflected over the line $y=x$**.'],
+              ['graph', G([{ f: x => 2 * x + 1, c: 1 }, { f: x => (x - 1) / 2, c: 2 }, { f: x => x, c: 3 }], { x: [-4, 5], y: [-4, 5], cap: 'Blue $f(x)=2x+1$. Pink $f^{-1}(x)=\\frac{x-1}{2}$. Gold: the mirror line $y=x$.' })],
+              ['p', 'Steps from your notes to sketch an inverse:'],
+              ['ex', 'Key points', ['1. List the key points of $f$ in a table: $(-2,-1)$, $(-1,2)$, $(2,1)$, $(4,3)$.', '2. Switch $x$ and $y$: $(-1,-2)$, $(2,-1)$, $(1,2)$, $(3,4)$.', '3. Plot the new points and connect them in the same order.']],
+            ],
+            check: [
+              { q: 'The graph of an inverse is a reflection over…', type: 'mc', c: ['The line $y=x$', 'The x-axis', 'The y-axis', 'The origin'], a: 0, ex: 'Swapping x and y mirrors across $y=x$.', tag: 'Inverse graphs' },
+            ],
+          },
+          {
+            t: 'Finding an inverse equation',
+            body: [
+              ['key', 'Steps from your notes:<br>1. **Switch** $x$ and $y$.<br>2. **Solve** for $y$.<br>3. Write it as $f^{-1}(x)=$.'],
+              ['ex', 'Your example: $f(x)=3x-7$', ['$y=3x-7$.', 'Switch: $x=3y-7$.', 'Add 7: $x+7=3y$. Divide by 3: $y=\\frac{x+7}{3}$.', '$f^{-1}(x)=\\dfrac{x+7}{3}$.']],
+              ['ex', 'Harder: $f(x)=-3x+2$', ['Switch: $x=-3y+2$.', 'Subtract 2: $x-2=-3y$.', 'Divide by $-3$: $y=\\frac{x-2}{-3}=\\frac{2-x}{3}$.']],
+              ['p', '**Why does it work?** Each step undoes what $f$ did, in reverse order. $f$ multiplies by 3 then subtracts 7, so the inverse adds 7 then divides by 3.'],
+            ],
+            check: [
+              { q: 'Inverse of $f(x)=4x-9$?', type: 'mc', c: ['$\\dfrac{x+9}{4}$', '$\\dfrac{x-9}{4}$', '$4x+9$', '$\\dfrac{1}{4x-9}$'], a: 0, ex: 'Switch: $x=4y-9$ → $x+9=4y$ → $y=\\frac{x+9}{4}$.', tag: 'Inverse equations' },
+              { q: 'Inverse of $f(x)=x^3+1$?', type: 'mc', c: ['$\\sqrt[3]{x-1}$', '$\\sqrt[3]{x}-1$', '$x^3-1$', '$\\sqrt[3]{x+1}$'], a: 0, ex: 'Switch: $x=y^3+1$ → $x-1=y^3$ → $y=\\sqrt[3]{x-1}$.', tag: 'Inverse equations' },
+            ],
+          },
+          {
+            t: 'Inverses of rational functions',
+            body: [
+              ['p', 'When $x$ shows up on top AND bottom, there are a few more steps (from your notes):'],
+              ['key', '1. Switch $x$ and $y$.<br>2. Multiply both sides by the bottom.<br>3. Move all $y$ terms to the left, everything else to the right.<br>4. Factor out $y$.<br>5. Divide.<br>6. Write $f^{-1}(x)=$.'],
+              ['ex', '$f(x)=\\dfrac{2x+1}{x-3}$', ['Switch: $x=\\dfrac{2y+1}{y-3}$.', 'Multiply: $x(y-3)=2y+1$ → $xy-3x=2y+1$.', 'Move: $xy-2y=3x+1$.', 'Factor: $y(x-2)=3x+1$.', 'Divide: $f^{-1}(x)=\\dfrac{3x+1}{x-2}$.']],
+              ['warn', 'When you move a term across the equals sign, change its sign.'],
+            ],
+            check: [
+              { q: 'In $x(y+1)=y-4$, after distributing you get…', type: 'mc', c: ['$xy+x=y-4$', '$xy+1=y-4$', '$x+y=y-4$'], a: 0, ex: 'Multiply $x$ by both $y$ and $1$.', tag: 'Rational inverses' },
+            ],
+          },
+          {
+            t: 'Checking if two functions are inverses',
+            body: [
+              ['key', '$f$ and $g$ are inverses only if $f(g(x))=x$ AND $g(f(x))=x$. (This uses composition from 2.7!)'],
+              ['ex', 'Your example: $f(x)=2x-3$, $g(x)=\\frac12x+\\frac32$', ['$f(g(x))=2\\left(\\frac12x+\\frac32\\right)-3=x+3-3=x$ ✓', '$g(f(x))=\\frac12(2x-3)+\\frac32=x-\\frac32+\\frac32=x$ ✓', 'Both give $x$, so they ARE inverses.']],
+              ['ex', 'Not inverses: $f(x)=2x+1$, $g(x)=\\frac x2-1$', ['$f(g(x))=2\\left(\\frac x2-1\\right)+1=x-2+1=x-1$.', 'That is not $x$, so they are NOT inverses.']],
+            ],
+            check: [
+              { q: 'Are $f(x)=3x+4$ and $g(x)=\\dfrac{x-4}{3}$ inverses?', type: 'mc', c: ['Yes', 'No'], a: 0, ex: '$f(g(x))=3\\cdot\\frac{x-4}{3}+4=x$ and $g(f(x))=\\frac{3x+4-4}{3}=x$.', tag: 'Verify inverses' },
+            ],
+          },
+        ],
+        guided: [
+          {
+            title: 'Rational inverse', tag: 'Rational inverses',
+            problem: 'Find the inverse of $f(x)=\\dfrac{x-4}{x+1}$.',
+            steps: [
+              { q: 'Step 1, switch $x$ and $y$:', type: 'mc', c: ['$x=\\dfrac{y-4}{y+1}$', '$y=\\dfrac{x-4}{x+1}$', '$x=\\dfrac{y+1}{y-4}$'], a: 0, ex: 'Every $x$ becomes $y$, and $f(x)$ becomes $x$.' },
+              { q: 'Step 2, multiply by the bottom:', type: 'mc', c: ['$xy+x=y-4$', '$xy+1=y-4$', '$x=y-4$'], a: 0, ex: '$x(y+1)=y-4$, then distribute.' },
+              { q: 'Step 3, move $y$ terms left and the rest right:', type: 'mc', c: ['$xy-y=-x-4$', '$xy+y=x-4$', '$xy-y=x+4$'], a: 0, ex: 'Subtract $y$ from both sides and subtract $x$ from both sides.' },
+              { q: 'Step 4, factor out $y$:', type: 'mc', c: ['$y(x-1)=-x-4$', '$y(x+1)=-x-4$', '$y(x-1)=x+4$'], a: 0, ex: '$xy-y=y(x-1)$.' },
+              { q: 'Step 5, divide:', type: 'mc', c: ['$f^{-1}(x)=\\dfrac{-x-4}{x-1}$', '$f^{-1}(x)=\\dfrac{x+4}{x-1}$', '$f^{-1}(x)=\\dfrac{x-1}{-x-4}$'], a: 0, ex: 'Same as $-\\dfrac{x+4}{x-1}$.' },
+            ],
+          },
+          {
+            title: 'Linear inverse', tag: 'Inverse equations',
+            problem: 'Find the inverse of $k(x)=\\frac34x+2$.',
+            steps: [
+              { q: 'Switch:', type: 'mc', c: ['$x=\\frac34y+2$', '$y=\\frac34x+2$', '$x=\\frac43y-2$'], a: 0, ex: 'Swap x and y.' },
+              { q: 'Subtract 2:', type: 'mc', c: ['$x-2=\\frac34y$', '$x+2=\\frac34y$'], a: 0, ex: 'Undo the +2.' },
+              { q: 'Multiply both sides by $\\frac43$:', type: 'mc', c: ['$k^{-1}(x)=\\frac43(x-2)$', '$k^{-1}(x)=\\frac34(x-2)$', '$k^{-1}(x)=\\frac43x-2$'], a: 0, ex: 'Multiplying by $\\frac43$ undoes multiplying by $\\frac34$. You can also write $\\frac43x-\\frac83$.' },
+            ],
+          },
+        ],
+        interactive: [
+          {
+            title: 'Inverse from a table', tag: 'Inverse pairs',
+            problem: COURSE.tbl([['x', '−3', '0', '2', '7'], ['f(x)', '12', '8', '5', '0']]),
+            steps: [
+              { q: '$f^{-1}(8)=$', type: 'num', a: 0, ex: '$f(0)=8$, so $f^{-1}(8)=0$.' },
+              { q: '$f^{-1}(0)=$', type: 'num', a: 7, ex: '$f(7)=0$.' },
+              { q: '$f(f^{-1}(5))=$', type: 'num', a: 5, ex: 'A function and its inverse undo each other.' },
+            ],
+          },
+          {
+            title: 'Restrict the domain', tag: 'Invertible',
+            problem: '$f(x)=x^2+3$',
+            graph: G([{ f: x => x * x + 3, c: 1 }], { x: [-3, 3], y: [0, 12] }),
+            steps: [
+              { q: '$f(1)=4$ and $f(-1)=$', type: 'num', a: 4, ex: 'Two inputs give the same output.' },
+              { q: 'So on all real numbers, $f$ is…', type: 'mc', c: ['Not invertible', 'Invertible'], a: 0, ex: 'An output came from two inputs.' },
+              { q: 'Which domain makes it invertible?', type: 'mc', c: ['$[0,\\infty)$', '$[-3,3]$', '$(-\\infty,\\infty)$'], a: 0, ex: 'One side of the turn at $x=0$.' },
+            ],
+          },
+        ],
+        independent: [
+          { problem: 'Find the inverse of $h(x)=\\dfrac{3x-2}{x+5}$.', type: 'mc', c: ['$\\dfrac{-5x-2}{x-3}$', '$\\dfrac{5x+2}{x-3}$', '$\\dfrac{x+5}{3x-2}$', '$\\dfrac{-5x+2}{x-3}$'], a: 0, tip: 'Use the 6 steps for rational inverses.', h: ['Switch: $x=\\frac{3y-2}{y+5}$, then $xy+5x=3y-2$.', 'Move: $xy-3y=-5x-2$.', 'Factor: $y(x-3)=-5x-2$, then divide.'], steps: ['$x(y+5)=3y-2$', '$xy-3y=-5x-2$', '$y(x-3)=-5x-2$', '$h^{-1}(x)=\\frac{-5x-2}{x-3}$'], tag: 'Rational inverses' },
+          { problem: 'Are $f(x)=2x+1$ and $g(x)=\\frac x2-1$ inverses?', type: 'mc', c: ['No', 'Yes'], a: 0, tip: 'Find $f(g(x))$.', h: ['$f(g(x))=2\\left(\\frac x2-1\\right)+1$', '$=x-2+1$', '$=x-1$, not $x$'], steps: ['$f(g(x))=x-1\\ne x$', 'Not inverses'], tag: 'Verify inverses' },
+          { problem: 'Find $f^{-1}(5)$ if $f(x)=-2x+7$.', type: 'num', a: 1, tip: 'Either find the inverse, or ask: what input gives 5?', h: ['Set $-2x+7=5$.', '$-2x=-2$', '$x=1$'], steps: ['Solve $-2x+7=5$', '$x=1$, so $f^{-1}(5)=1$'], tag: 'Inverse equations' },
+        ],
+        quiz: [
+          { q: '$f(6)=2$. $f^{-1}(2)=$', type: 'num', a: 6, ex: 'Swap.', tag: 'Inverse pairs' },
+          { q: '$(5,-1)$ on $f$ means ___ is on $f^{-1}$', type: 'mc', c: ['$(-1,5)$', '$(1,-5)$', '$(5,1)$'], a: 0, ex: 'Swap.', tag: 'Inverse pairs' },
+          { q: 'Inverses reflect over…', type: 'mc', c: ['$y=x$', 'the x-axis', 'the y-axis'], a: 0, ex: 'Swapping x and y mirrors the graph across $y=x$.', tag: 'Inverse graphs' },
+          { q: 'True or false: $f^{-1}(x)=\\dfrac{1}{f(x)}$.', type: 'tf', a: false, ex: 'The $-1$ means inverse, not reciprocal.', tag: 'Inverse pairs' },
+          { q: 'Inverse of $f(x)=x+8$?', type: 'mc', c: ['$x-8$', '$\\frac x8$', '$8-x$'], a: 0, ex: 'Undo +8.', tag: 'Inverse equations' },
+          { q: 'Inverse of $f(x)=5x$?', type: 'mc', c: ['$\\frac x5$', '$5x$', '$x-5$'], a: 0, ex: 'Undo ×5.', tag: 'Inverse equations' },
+          { q: 'Is $f(x)=x^2$ invertible on all real numbers?', type: 'mc', c: ['No', 'Yes'], a: 0, ex: '$f(2)=f(-2)=4$.', tag: 'Invertible' },
+          { q: '$f(f^{-1}(x))=$', type: 'mc', c: ['$x$', '$1$', '$f(x)^2$'], a: 0, ex: 'They undo each other.', tag: 'Verify inverses' },
+          { q: 'Inverse of $\\dfrac{2x+1}{x-3}$?', type: 'mc', c: ['$\\dfrac{3x+1}{x-2}$', '$\\dfrac{x-3}{2x+1}$', '$\\dfrac{3x-1}{x+2}$'], a: 0, ex: 'Switch, multiply, move, factor, divide.', tag: 'Rational inverses' },
+        ],
+      },
     ],
   });
 })();
@@ -1078,4 +1235,12 @@ COURSE.addTips('u2', {
   'Tables & piecewise': { s: 'With tables, look up the inside first, then look up that answer for the outside. If it is not in the table, it is not defined.', h: ['Find the inside value in the top row of the table.', 'Read the number under it. Now look that number up for the outside function.', 'For piecewise functions, check which piece the input belongs to (less than, equal, or more than) before plugging in.'] },
   'Composite domain': { s: 'The domain is every x that works in BOTH steps: the inside function and then the outside function.', h: ['Is there a square root or a fraction anywhere?', 'Square roots need the inside ≥ 0. Fractions need the bottom ≠ 0. Check the inside function first.', 'Write the allowed x-values in interval notation. Do it before simplifying.'] },
   'Decomposition': { s: 'Decomposition is working backwards: find the inside chunk g(x), then whatever is done to it is f(x).', h: ['Look for a chunk inside parentheses, under a root, or inside | |.', 'That chunk is g(x). Now replace the chunk with x to get f(x).', 'Check: plug g into f and make sure you get the original function back.'] },
+});
+COURSE.addTips('u2', {
+  'Inverse pairs': { s: 'An inverse runs the function backwards: if $f(a)=b$, then $f^{-1}(b)=a$. Just swap x and y.', h: ['What input and output are you given?', 'Swap them: the output becomes the input.', 'If $f(a)=b$, the answer for $f^{-1}(b)$ is $a$.'] },
+  'Invertible': { s: 'A function has an inverse only if no output is hit twice. If the graph turns around, it is not invertible.', h: ['Does the graph only go up, or only go down?', 'If it turns around, two inputs give the same output.', 'Keep only one side of the turn to make it invertible.'] },
+  'Inverse graphs': { s: 'The inverse graph is the original graph mirrored across the line $y=x$.', h: ['Find a few key points on $f$.', 'Swap each point’s x and y.', 'Plot the swapped points; it should look mirrored across $y=x$.'] },
+  'Inverse equations': { s: 'To find $f^{-1}(x)$: swap x and y, then solve for y by undoing each step in reverse order.', h: ['Write $y=$ the function, then swap x and y.', 'Undo the adding/subtracting first.', 'Then undo the multiplying/dividing, and write $f^{-1}(x)=$.'] },
+  'Rational inverses': { s: 'With x on top and bottom: swap, multiply by the bottom, move y terms left, factor out y, then divide.', h: ['Swap x and y, then multiply both sides by the bottom.', 'Distribute, then put every term with y on the left and everything else on the right.', 'Factor out y and divide by what is left with it.'] },
+  'Verify inverses': { s: 'Two functions are inverses if plugging one into the other gives back just $x$, both ways.', h: ['Find $f(g(x))$ by plugging $g$ into $f$.', 'Simplify. Do you get exactly $x$?', 'Check $g(f(x))$ too. Both must be $x$.'] },
 });
