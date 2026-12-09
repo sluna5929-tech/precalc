@@ -9,7 +9,7 @@
     id: 'u2',
     num: 2,
     title: 'Exponential & Linear Change',
-    blurb: 'Sequences, exponential functions, rewriting exponentials, modeling, choosing the best model, composition, and inverse functions.',
+    blurb: 'Sequences, exponential functions, rewriting exponentials, modeling, choosing the best model, composition, inverse functions, and logarithms.',
     sections: [
       /* ============================ 2.0 ============================ */
       {
@@ -1201,6 +1201,158 @@
           { q: 'Inverse of $\\dfrac{2x+1}{x-3}$?', type: 'mc', c: ['$\\dfrac{3x+1}{x-2}$', '$\\dfrac{x-3}{2x+1}$', '$\\dfrac{3x-1}{x+2}$'], a: 0, ex: 'Switch, multiply, move, factor, divide.', tag: 'Rational inverses' },
         ],
       },
+
+      /* ============================ 2.9 ============================ */
+      {
+        id: '2.9',
+        title: 'Logarithmic Expressions',
+        blurb: 'What a log means, switching between log and exponential form, evaluating logs, and log scales.',
+        formulas: [
+          ['Log ↔ exponent', '\\log_b c=a \\iff b^a=c'],
+          ['Common log', '\\log c=\\log_{10}c'],
+          ['Natural log', '\\ln c=\\log_e c'],
+          ['Always true', '\\log_b 1=0,\\quad \\log_b b=1'],
+        ],
+        mistakes: [
+          'Mixing up which number is the answer. In $\\log_2 8=3$, the answer 3 is the EXPONENT.',
+          'Thinking $\\log 100$ has no base. No written base means base 10.',
+          'Thinking a log can’t be negative. $\\log_2\\frac18=-3$ is fine.',
+          'Using the wrong calculator key: LOG is base 10, LN is base $e$.',
+        ],
+        lessons: [
+          {
+            t: 'What is a logarithm?',
+            body: [
+              ['p', 'From your notes: a **logarithm** is the inverse of an exponential function. (That connects to 2.8!)'],
+              ['key', 'A log answers one question: **"What power do I raise the base to?"**<br>$\\log_2 8$ asks: 2 to what power is 8? Answer: 3.'],
+              ['formula', '\\log_b c=a \\iff b^a=c', 'b = base, a = exponent (the answer), c = the result'],
+              ['table', [['Log form', 'Exponential form'], ['$\\log_5 25=2$', '$5^2=25$'], ['$\\log_7 343=3$', '$7^3=343$'], ['$\\log_2 32=5$', '$2^5=32$']]],
+              ['key', 'Trick: the base stays the base. Then “base to the answer equals the inside number.”'],
+            ],
+            check: [
+              { q: '$\\log_3 81$ asks…', type: 'mc', c: ['3 to what power is 81?', '81 to what power is 3?', '3 times what is 81?', '81 divided by 3?'], a: 0, ex: 'The base is 3, and you want the power that makes 81. It is 4.', tag: 'Log meaning' },
+              { q: 'In $\\log_5 25=2$, which number is the exponent?', type: 'num', a: 2, ex: '$5^2=25$, so 2 is the exponent.', tag: 'Log meaning' },
+            ],
+          },
+          {
+            t: 'Common log and natural log',
+            body: [
+              ['key', '**Common log:** no base written means base **10**. $\\log 3=\\log_{10}3$.<br>**Natural log:** $\\ln$ means base $e$ (about 2.718). $\\ln c=\\log_e c$.'],
+              ['ex', 'Your example: $\\ln c=7$', ['$\\ln$ means base $e$.', 'So $\\log_e c=7$.', 'Exponential form: $e^7=c$.']],
+              ['ex', '$\\log 1000=$ ?', ['No base, so base 10.', '10 to what power is 1000? $10^3=1000$.', 'Answer: 3.']],
+            ],
+            check: [
+              { q: '$\\log 100$ means…', type: 'mc', c: ['$\\log_{10}100$', '$\\log_e 100$', '$\\log_1 100$', '$\\log_{100}10$'], a: 0, ex: 'No base written means base 10.', tag: 'Log meaning' },
+              { q: 'Which is the exponential form of $\\ln c=5$?', type: 'mc', c: ['$e^5=c$', '$5^e=c$', '$10^5=c$', '$c^5=e$'], a: 0, ex: '$\\ln$ is base $e$.', tag: 'Converting forms' },
+            ],
+          },
+          {
+            t: 'Switching forms',
+            body: [
+              ['ex', 'Exponential → log', ['$3^4=81$ → $\\log_3 81=4$.', '$10^x=y$ → $\\log y=x$.', '$r^t=w$ → $\\log_r w=t$.', '$y=e^{3x}$ → $\\ln y=3x$.']],
+              ['ex', 'Log → exponential', ['$\\log_7 x=2$ → $7^2=x$.', '$x=\\log_3 y$ → $3^x=y$.', '$\\log y=2$ → $10^2=y$.', '$\\ln c=4$ → $e^4=c$.']],
+              ['key', 'The base of the exponent becomes the base of the log, and the exponent becomes the answer of the log.'],
+            ],
+            check: [
+              { q: 'Write $2^5=32$ in log form.', type: 'mc', c: ['$\\log_2 32=5$', '$\\log_5 32=2$', '$\\log_{32}2=5$', '$\\log_2 5=32$'], a: 0, ex: 'Base 2, exponent 5, result 32.', tag: 'Converting forms' },
+              { q: 'Write $\\log_2\\frac18=-3$ in exponential form.', type: 'mc', c: ['$2^{-3}=\\frac18$', '$(-3)^2=\\frac18$', '$\\left(\\frac18\\right)^2=-3$', '$2^{\\frac18}=-3$'], a: 0, ex: 'Base 2, exponent −3.', tag: 'Converting forms' },
+              { q: '$\\log_9 y=\\frac12$. Find $y$.', type: 'num', a: 3, ex: '$y=9^{1/2}=\\sqrt9=3$.', h: ['Switch to exponential form.', '$9^{1/2}=y$', 'A ½ power is a square root.'], tag: 'Converting forms' },
+            ],
+          },
+          {
+            t: 'Evaluating logs without a calculator',
+            body: [
+              ['p', 'Turn the log into a question about powers.'],
+              ['ex', 'Easy ones', ['$\\log_2 8$: $2^?=8$. $2^3=8$, so 3.', '$\\log 100$: $10^2=100$, so 2.', '$\\log_3 1$: $3^0=1$, so 0.', '$\\log 10$: $10^1=10$, so 1.']],
+              ['ex', 'Fractions give negatives: $\\log_6\\frac1{36}$', ['$\\frac1{36}=6^{-2}$.', 'Answer: $-2$.']],
+              ['ex', 'Your example: $\\log_{16}4$', ['Set it equal to $x$: $16^x=4$.', 'Write both as powers of 4: $(4^2)^x=4^1$, so $4^{2x}=4^1$.', '$2x=1$, so $x=\\frac12$.']],
+              ['ex', 'Your example: $\\log_4 8$', ['$4^x=8$.', 'Both are powers of 2: $2^{2x}=2^3$.', '$2x=3$, so $x=\\frac32$.']],
+              ['key', 'When the numbers don’t match nicely, write both as powers of the SAME smaller base, then set the exponents equal.'],
+            ],
+            check: [
+              { q: '$\\log_2 64=$', type: 'num', a: 6, ex: '$2^6=64$.', tag: 'Evaluate logs' },
+              { q: '$\\log_8 4=$ (fraction OK)', type: 'num', a: 2 / 3, ex: '$8=2^3$ and $4=2^2$: $2^{3x}=2^2$, so $x=\\frac23$.', h: ['Write 8 and 4 as powers of 2.', '$2^{3x}=2^2$', 'Set the exponents equal: $3x=2$.'], tag: 'Evaluate logs' },
+              { q: '$\\log 0.01=$', type: 'num', a: -2, ex: '$0.01=\\frac1{100}=10^{-2}$.', tag: 'Evaluate logs' },
+            ],
+          },
+          {
+            t: 'Logs on a calculator',
+            body: [
+              ['key', '**LOG** key = base 10. **LN** key = base $e$.<br>For any other base, use **logBASE(** (TI-84: MATH → A) or divide: $\\log_b c=\\dfrac{\\log c}{\\log b}$.'],
+              ['ex', 'Examples from your notes (4 decimals)', ['$\\log 9\\approx0.9542$', '$\\log 6125\\approx3.7871$', '$\\log_2 10=\\frac{\\log10}{\\log2}\\approx3.3219$', '$\\log_7 135\\approx2.5208$']],
+              ['warn', 'Close the parentheses: type $\\log(10)/\\log(2)$, not $\\log(10/\\log(2$.'],
+            ],
+            check: [
+              { q: '$\\log_2 20\\approx$ (4 decimals)', type: 'num', a: 4.3219, tol: 0.0002, ex: '$\\frac{\\log20}{\\log2}\\approx4.3219$.', tag: 'Calculator logs' },
+              { q: 'Which calculator key is base $e$?', type: 'mc', c: ['LN', 'LOG', 'e^x', '10^x'], a: 0, ex: 'LN is the natural log.', tag: 'Calculator logs' },
+            ],
+          },
+          {
+            t: 'Log scales on graphs',
+            body: [
+              ['p', 'Exponential data gets huge fast. On a normal graph, the small values get squished at the bottom.'],
+              ['graph', G([], { pts: [[0, 1], [1, 2], [2, 4], [3, 8], [4, 16], [5, 32], [6, 64]], x: [-0.5, 7], y: [-4, 70], cap: 'Normal scale: $2^x$. The first few points look flat.' })],
+              ['p', 'A **log scale** spaces 1, 10, 100, 1000 the SAME distance apart. Each step up means ×10.'],
+              ['graph', G([], { pts: [[0, 0], [1, 0.301], [2, 0.602], [3, 0.903], [4, 1.204], [5, 1.505], [6, 1.806]], x: [-0.5, 7], y: [-0.3, 2.5], labels: [[-0.2, 0, '1'], [-0.2, 1, '10'], [-0.2, 2, '100']], cap: 'Log scale: the same points line up in a straight line. Height 1 = 10, height 2 = 100.' })],
+              ['key', 'On a log scale, **exponential data looks like a straight line**.'],
+              ['ex', 'Where does 300 go?', ['300 is between 100 and 1000.', 'Its height is $\\log300\\approx2.48$, about halfway up that section.', 'On printed log grids, the lines 200, 300, … 900 get closer together as you go up.']],
+            ],
+            check: [
+              { q: 'On a log scale, 500 is plotted between…', type: 'mc', c: ['100 and 1000', '10 and 100', '1000 and 10000', '0 and 100'], a: 0, ex: '$100<500<1000$.', tag: 'Log scales' },
+              { q: 'Data makes a straight line on a log-scaled graph. The data is…', type: 'mc', c: ['Exponential', 'Linear', 'Quadratic'], a: 0, ex: 'Log scales straighten exponential growth.', tag: 'Log scales' },
+            ],
+          },
+        ],
+        guided: [
+          {
+            title: 'Evaluate a tricky log', tag: 'Evaluate logs',
+            problem: 'Evaluate $\\log_4 32$ without a calculator.',
+            steps: [
+              { q: 'Write it as an equation:', type: 'mc', c: ['$4^x=32$', '$32^x=4$', '$x^4=32$'], a: 0, ex: 'Base to the answer equals the inside number.' },
+              { q: '4 and 32 are both powers of…', type: 'num', a: 2, ex: '$4=2^2$, $32=2^5$.' },
+              { q: 'Rewrite: $(2^2)^x=2^5$ becomes…', type: 'mc', c: ['$2^{2x}=2^5$', '$2^{x+2}=2^5$', '$4^{2x}=2^5$'], a: 0, ex: 'Power of a power: multiply.' },
+              { q: 'Set exponents equal: $2x=5$, so $x=$', type: 'num', a: 2.5, ex: '$x=\\frac52$.' },
+            ],
+          },
+          {
+            title: 'Convert both ways', tag: 'Converting forms',
+            problem: 'Convert $5^x=12$ to log form, and $\\log\\frac1{100}=-2$ to exponential form.',
+            steps: [
+              { q: '$5^x=12$ in log form:', type: 'mc', c: ['$\\log_5 12=x$', '$\\log_{12}5=x$', '$\\log_x 12=5$'], a: 0, ex: 'Base 5, exponent $x$, result 12.' },
+              { q: '$\\log\\frac1{100}=-2$ has base…', type: 'num', a: 10, ex: 'No base written → 10.' },
+              { q: 'Exponential form:', type: 'mc', c: ['$10^{-2}=\\frac1{100}$', '$(-2)^{10}=\\frac1{100}$', '$\\left(\\frac1{100}\\right)^{10}=-2$'], a: 0, ex: 'Base 10, exponent −2.' },
+            ],
+          },
+        ],
+        interactive: [
+          {
+            title: 'Read a log-scale graph', tag: 'Log scales',
+            problem: 'A stock index in a log-scaled graph goes up in a straight line from 1940 to 2000.',
+            steps: [
+              { q: 'A straight line on a log scale means the index grew…', type: 'mc', c: ['Exponentially', 'Linearly', 'Not at all'], a: 0, ex: 'Straight on a log scale = exponential.' },
+              { q: 'So each 10 years, the index was multiplied by about the…', type: 'mc', c: ['Same factor', 'Same amount added'], a: 0, ex: 'Exponential means the same percent (factor) each period.' },
+              { q: 'Height for the value 1000 on a log scale is $\\log1000=$', type: 'num', a: 3, ex: '$10^3=1000$.' },
+            ],
+          },
+        ],
+        independent: [
+          { problem: 'Evaluate $\\log_{27}9$.', type: 'num', a: 2 / 3, tip: 'Use powers of 3.', h: ['$27=3^3$ and $9=3^2$.', '$3^{3x}=3^2$', '$3x=2$'], steps: ['$27^x=9$', '$3^{3x}=3^2$', '$x=\\frac23$'], tag: 'Evaluate logs' },
+          { problem: 'Write $y=e^{2x}$ in log form.', type: 'mc', c: ['$\\ln y=2x$', '$\\log y=2x$', '$\\ln 2x=y$', '$e^y=2x$'], a: 0, tip: 'Base $e$ means $\\ln$.', h: ['Base is $e$.', 'Exponent is $2x$, result is $y$.', '$\\ln(\\text{result})=\\text{exponent}$'], steps: ['Base $e$ → $\\ln$', '$\\ln y=2x$'], tag: 'Converting forms' },
+          { problem: 'Use a calculator: $\\log_3 50\\approx$ (4 decimals)', type: 'num', a: 3.5609, tol: 0.0002, tip: 'Divide: log 50 ÷ log 3.', h: ['$\\log_3 50=\\frac{\\log50}{\\log3}$', '$1.6990\\div0.4771$', '≈ 3.5609'], steps: ['$\\frac{\\log 50}{\\log 3}\\approx3.5609$'], tag: 'Calculator logs' },
+        ],
+        quiz: [
+          { q: '$\\log_5 125=$', type: 'num', a: 3, ex: '$5^3=125$.', tag: 'Evaluate logs' },
+          { q: '$\\log 1000=$', type: 'num', a: 3, ex: '$10^3$.', tag: 'Evaluate logs' },
+          { q: '$\\log_7 7=$', type: 'num', a: 1, ex: '$7^1=7$.', tag: 'Evaluate logs' },
+          { q: '$\\log_4 1=$', type: 'num', a: 0, ex: '$4^0=1$.', tag: 'Evaluate logs' },
+          { q: '$\\log_2\\frac1{16}=$', type: 'num', a: -4, ex: '$2^{-4}=\\frac1{16}$.', tag: 'Evaluate logs' },
+          { q: '$\\ln e^4=$', type: 'num', a: 4, ex: '$e^?=e^4$.', tag: 'Evaluate logs' },
+          { q: '$10^3=1000$ in log form:', type: 'mc', c: ['$\\log 1000=3$', '$\\log_3 1000=10$', '$\\log 3=1000$'], a: 0, ex: 'Base 10 is not written.', tag: 'Converting forms' },
+          { q: 'A logarithm is the inverse of…', type: 'mc', c: ['An exponential function', 'A linear function', 'A square root'], a: 0, ex: 'Your notes.', tag: 'Log meaning' },
+          { q: 'True or false: $\\ln$ means base 10.', type: 'tf', a: false, ex: '$\\ln$ is base $e$. Plain $\\log$ is base 10.', tag: 'Log meaning' },
+          { q: 'On a log axis, 1 → 10 and 100 → 1000 are…', type: 'mc', c: ['The same distance apart', 'Different distances apart'], a: 0, ex: 'Each is one ×10 step.', tag: 'Log scales' },
+        ],
+      },
     ],
   });
 })();
@@ -1243,4 +1395,11 @@ COURSE.addTips('u2', {
   'Inverse equations': { s: 'To find $f^{-1}(x)$: swap x and y, then solve for y by undoing each step in reverse order.', h: ['Write $y=$ the function, then swap x and y.', 'Undo the adding/subtracting first.', 'Then undo the multiplying/dividing, and write $f^{-1}(x)=$.'] },
   'Rational inverses': { s: 'With x on top and bottom: swap, multiply by the bottom, move y terms left, factor out y, then divide.', h: ['Swap x and y, then multiply both sides by the bottom.', 'Distribute, then put every term with y on the left and everything else on the right.', 'Factor out y and divide by what is left with it.'] },
   'Verify inverses': { s: 'Two functions are inverses if plugging one into the other gives back just $x$, both ways.', h: ['Find $f(g(x))$ by plugging $g$ into $f$.', 'Simplify. Do you get exactly $x$?', 'Check $g(f(x))$ too. Both must be $x$.'] },
+});
+COURSE.addTips('u2', {
+  'Log meaning': { s: 'A log asks: what power do I raise the base to? $\\log_2 8$ means “2 to what power is 8?” (answer: 3).', h: ['Find the base: the small number, or 10 if none is written ($e$ for ln).', 'Ask: base to what power gives the inside number?', 'That power is the answer of the log.'] },
+  'Converting forms': { s: '$\\log_b c=a$ is the same as $b^a=c$. The base stays the base, and the log’s answer is the exponent.', h: ['Find the base, the exponent, and the result.', 'Log form: $\\log_{\\text{base}}(\\text{result})=\\text{exponent}$.', 'Exponential form: $\\text{base}^{\\text{exponent}}=\\text{result}$. No base means 10; ln means $e$.'] },
+  'Evaluate logs': { s: 'To evaluate a log, find the power: base to what power equals the inside number? Fractions give negative answers.', h: ['Write it as base$^x$ = inside number.', 'If the numbers don’t match, write both as powers of the same small base (like 2 or 3).', 'Set the exponents equal and solve for $x$.'] },
+  'Calculator logs': { s: 'LOG is base 10 and LN is base $e$. For another base, divide: $\\log_b c=\\dfrac{\\log c}{\\log b}$.', h: ['Which base is it? 10 → LOG, $e$ → LN.', 'Other base: type log(inside) ÷ log(base).', 'Round to 4 decimal places.'] },
+  'Log scales': { s: 'On a log scale, 1, 10, 100, 1000 are equally spaced. Exponential data looks like a straight line.', h: ['Which two gridlines (powers of 10) is the number between?', 'Its height is $\\log$ of the number.', 'Straight line on a log scale → exponential growth.'] },
 });
