@@ -9,7 +9,7 @@
     id: 'u2',
     num: 2,
     title: 'Exponential & Linear Change',
-    blurb: 'Sequences, exponential functions, rewriting exponentials, modeling, choosing the best model, composition, inverse functions, and logarithms.',
+    blurb: 'Sequences, exponential functions, rewriting exponentials, modeling, choosing the best model, composition, inverse functions, logarithms, and their inverses.',
     sections: [
       /* ============================ 2.0 ============================ */
       {
@@ -1353,6 +1353,154 @@
           { q: 'On a log axis, 1 → 10 and 100 → 1000 are…', type: 'mc', c: ['The same distance apart', 'Different distances apart'], a: 0, ex: 'Each is one ×10 step.', tag: 'Log scales' },
         ],
       },
+
+      /* ============================ 2.10 ============================ */
+      {
+        id: '2.10',
+        title: 'Inverses of Exponential Functions',
+        blurb: 'Logs and exponentials undo each other: tables, graphs, and finding the inverse.',
+        formulas: [
+          ['Log function', 'f(x)=a\\log_b x,\\ \\ b>0,\\ b\\ne1,\\ a\\ne0'],
+          ['Undo each other', 'b^{\\log_b x}=x \\quad \\log_b(b^x)=x'],
+          ['Exponential table', 'x \\text{ adds},\\ y \\text{ multiplies}'],
+          ['Log table', 'x \\text{ multiplies},\\ y \\text{ adds}'],
+          ['Graph', '\\text{reflect over } y=x'],
+        ],
+        mistakes: [
+          'Mixing up the tables: exponential has EVENLY spaced x-values; log has evenly spaced y-values.',
+          'When finding an inverse, forgetting to swap $x$ and $y$ first.',
+          'For $f(x)=5\\log_2 x$: dividing by 5 must happen BEFORE switching to exponential form.',
+          'Forgetting the domain of a log: only $x>0$ is allowed.',
+        ],
+        lessons: [
+          {
+            t: 'Logs and exponentials are inverses',
+            body: [
+              ['p', 'From your notes: exponential functions and logarithmic functions are **inverses**. Their graphs reflect over the line $y=x$.'],
+              ['graph', G([{ f: x => Math.pow(2, x), c: 1 }, { f: x => (x > 0 ? Math.log2(x) : NaN), c: 2 }, { f: x => x, c: 3 }], { x: [-4, 6], y: [-4, 6], pts: [[0, 1], [1, 2]], pts2: [[1, 0], [2, 1]], cap: 'Blue $2^x$. Pink $\\log_2 x$. Gold: the mirror line $y=x$.' })],
+              ['formula', 'f(x)=a\\log_b x', '$b$ is the base (10 if none is shown), $b>0$, $b\\ne1$, and $a\\ne0$'],
+              ['key', '$2^x$ goes through $(0,1)$ and $(1,2)$. Swap them: $\\log_2 x$ goes through $(1,0)$ and $(2,1)$.<br>$2^x$ has a horizontal asymptote $y=0$. So $\\log_2 x$ has a **vertical** asymptote $x=0$.'],
+              ['warn', 'You can only take the log of a positive number. Domain of $\\log_b x$: $x>0$.'],
+            ],
+            check: [
+              { q: 'The graph of $y=\\log_3 x$ is the graph of $y=3^x$ reflected over…', type: 'mc', c: ['$y=x$', 'the x-axis', 'the y-axis', '$y=3$'], a: 0, ex: 'Inverses reflect over $y=x$.', tag: 'Log graphs' },
+              { q: '$y=5^x$ passes through $(1,5)$. Which point is on $y=\\log_5 x$?', type: 'mc', c: ['$(5,1)$', '$(1,5)$', '$(-1,5)$', '$(5,5)$'], a: 0, ex: 'Swap x and y.', tag: 'Log graphs' },
+            ],
+          },
+          {
+            t: 'Spot it in a table',
+            body: [
+              ['key', '**Exponential:** inputs change by ADDING the same amount, outputs change by MULTIPLYING.<br>**Logarithmic:** inputs change by MULTIPLYING, outputs change by ADDING.'],
+              ['table', [['x', '1', '3', '5', '7'], ['f(x)', '2', '4', '8', '16']]],
+              ['p', 'Exponential: $x$ goes +2 each time, $f(x)$ goes ×2 each time.'],
+              ['table', [['x', '2', '4', '8', '16'], ['g(x)', '1', '3', '5', '7']]],
+              ['p', 'Logarithmic: $x$ goes ×2 each time, $g(x)$ goes +2 each time. (It is the first table with x and y swapped!)'],
+              ['ex', 'Neither: $x$ = 0, 3, 6, 9 and $y$ = 1, 4, 9, 16', ['Inputs add 3 each time (good for exponential).', 'Outputs: $4\\div1=4$, $9\\div4=2.25$. Not the same ratio.', 'Outputs also don’t add the same amount. So **neither**.']],
+            ],
+            check: [
+              { ctx: COURSE.tbl([['x', '1', '3', '9', '27'], ['y', '0', '1', '2', '3']]), q: 'Exponential, logarithmic, or neither?', type: 'mc', c: ['Logarithmic', 'Exponential', 'Neither'], a: 0, ex: 'Inputs ×3, outputs +1.', h: ['How do the x-values change: adding or multiplying?', 'x: ×3 each time. y: +1 each time.', 'x multiplies and y adds → logarithmic.'], tag: 'Log vs exponential tables' },
+              { ctx: COURSE.tbl([['x', '0', '2', '4', '6'], ['y', '3', '6', '12', '24']]), q: 'Exponential, logarithmic, or neither?', type: 'mc', c: ['Exponential', 'Logarithmic', 'Neither'], a: 0, ex: 'Inputs +2, outputs ×2.', tag: 'Log vs exponential tables' },
+            ],
+          },
+          {
+            t: 'Showing they are inverses',
+            body: [
+              ['p', 'Like 2.8: two functions are inverses if composing them gives back just $x$.'],
+              ['ex', 'Your example: $f(x)=3^x$ and $g(x)=\\log_3 x$', ['$f(g(x))=3^{\\log_3 x}=x$.', '$g(f(x))=\\log_3(3^x)=x$.', 'Both are $x$, so they are inverses.']],
+              ['key', 'A log and an exponential with the SAME base cancel: $b^{\\log_b x}=x$ and $\\log_b(b^x)=x$.'],
+              ['ex', 'Check: $f(x)=3\\log_2 x$ and $g(x)=2^{x/3}$', ['$f(g(x))=3\\log_2\\left(2^{x/3}\\right)=3\\cdot\\frac x3=x$ ✓', '$g(f(x))=2^{(3\\log_2 x)/3}=2^{\\log_2 x}=x$ ✓', 'Inverses!']],
+            ],
+            check: [
+              { q: '$\\log_7(7^x)=$', type: 'mc', c: ['$x$', '$7x$', '$7$', '$1$'], a: 0, ex: 'Same base: they cancel.', tag: 'Exp-log inverses' },
+              { q: 'Are $f(x)=2\\log_5 x$ and $g(x)=5^{2x}$ inverses?', type: 'mc', c: ['No', 'Yes'], a: 0, ex: '$f(g(x))=2\\log_5(5^{2x})=2\\cdot2x=4x$, not $x$.', h: ['Find $f(g(x))$.', '$\\log_5(5^{2x})=2x$', 'Then multiply by 2. Is it $x$?'], tag: 'Exp-log inverses' },
+            ],
+          },
+          {
+            t: 'Finding the inverse',
+            body: [
+              ['p', 'Same steps as 2.8: switch $x$ and $y$, then solve for $y$. Use log form ↔ exponential form from 2.9 to undo.'],
+              ['ex', 'Exponential → log: $h(x)=4^{5x}$', ['Switch: $x=4^{5y}$.', 'Log form: $\\log_4 x=5y$.', 'Divide by 5: $h^{-1}(x)=\\frac15\\log_4 x$.']],
+              ['ex', 'Log → exponential: $m(x)=5\\log_2 x$', ['Switch: $x=5\\log_2 y$.', 'Divide by 5 first: $\\frac x5=\\log_2 y$.', 'Exponential form: $m^{-1}(x)=2^{x/5}$.']],
+              ['ex', 'Two layers: $f(x)=\\log_6(\\log_7 x)$', ['Switch: $x=\\log_6(\\log_7 y)$.', 'Undo the outside log: $6^x=\\log_7 y$.', 'Undo the inside log: $f^{-1}(x)=7^{6^x}$.']],
+            ],
+            check: [
+              { q: 'Inverse of $f(x)=3^x$?', type: 'mc', c: ['$\\log_3 x$', '$x^3$', '$\\sqrt[3]x$', '$\\frac{1}{3^x}$'], a: 0, ex: 'The log with the same base.', tag: 'Find exp/log inverses' },
+              { q: 'Inverse of $m(x)=2\\log x$?', type: 'mc', c: ['$10^{x/2}$', '$10^{2x}$', '$2^{10x}$', '$\\frac{\\log x}{2}$'], a: 0, ex: 'Switch: $x=2\\log y$ → $\\frac x2=\\log y$ → $y=10^{x/2}$.', tag: 'Find exp/log inverses' },
+            ],
+          },
+          {
+            t: 'Rate of change using the inverse',
+            body: [
+              ['p', 'If you know points on an exponential, you instantly know points on its inverse log: just swap them.'],
+              ['ex', 'Your example: $h(x)=a^x$ has $(2,3)$ and $(6,27)$. AROC of $y=\\log_a x$ on $[3,27]$?', ['The log has the swapped points: $(3,2)$ and $(27,6)$.', 'AROC $=\\frac{6-2}{27-3}=\\frac{4}{24}=\\frac16$.']],
+              ['key', 'You never needed to find $a$! Swapping the points was enough.'],
+            ],
+            check: [
+              { q: '$h(x)=a^x$ has points $(1,4)$ and $(3,64)$. AROC of $y=\\log_a x$ on $[4,64]$? (fraction OK)', type: 'num', a: 1 / 30, ex: 'Swapped points $(4,1)$ and $(64,3)$: $\\frac{3-1}{64-4}=\\frac{2}{60}=\\frac1{30}$.', h: ['Swap the points for the log.', '$(4,1)$ and $(64,3)$', '$\\frac{3-1}{64-4}$'], tag: 'Log AROC' },
+            ],
+          },
+        ],
+        guided: [
+          {
+            title: 'Find a log inverse', tag: 'Find exp/log inverses',
+            problem: 'Find the inverse of $m(x)=5\\log_2 x$.',
+            steps: [
+              { q: 'Step 1, switch:', type: 'mc', c: ['$x=5\\log_2 y$', '$y=5\\log_2 x$', '$x=\\log_2(5y)$'], a: 0, ex: 'Swap x and y.' },
+              { q: 'Step 2, get the log alone:', type: 'mc', c: ['$\\frac x5=\\log_2 y$', '$x-5=\\log_2 y$', '$5x=\\log_2 y$'], a: 0, ex: 'Divide both sides by 5.' },
+              { q: 'Step 3, exponential form:', type: 'mc', c: ['$y=2^{x/5}$', '$y=\\left(\\frac x5\\right)^2$', '$y=5^{x/2}$'], a: 0, ex: 'Base 2, exponent $\\frac x5$.' },
+              { q: 'Check: $m(32)=5\\log_2 32=$', type: 'num', a: 25, ex: '$\\log_2 32=5$, times 5 is 25.' },
+              { q: 'And $m^{-1}(25)=2^{25/5}=$', type: 'num', a: 32, ex: '$2^5=32$. It undid $m$! ✓' },
+            ],
+          },
+          {
+            title: 'Are they inverses?', tag: 'Exp-log inverses',
+            problem: '$f(x)=4\\log x$ and $g(x)=10^{0.25x}$. Are they inverses?',
+            steps: [
+              { q: '$f(g(x))=4\\log\\left(10^{0.25x}\\right)$. What is $\\log(10^{0.25x})$?', type: 'mc', c: ['$0.25x$', '$10$', '$x$'], a: 0, ex: 'Base 10 log and $10^{\\ \\cdot}$ cancel.' },
+              { q: 'So $f(g(x))=4(0.25x)=$', type: 'mc', c: ['$x$', '$4x$', '$0.25x$'], a: 0, ex: '$4\\cdot0.25=1$.' },
+              { q: '$g(f(x))=10^{0.25\\cdot4\\log x}=10^{\\log x}=$', type: 'mc', c: ['$x$', '$10x$', '$\\log x$'], a: 0, ex: 'They cancel.' },
+              { q: 'Conclusion:', type: 'mc', c: ['They are inverses', 'They are not inverses'], a: 0, ex: 'Both compositions give $x$.' },
+            ],
+          },
+        ],
+        interactive: [
+          {
+            title: 'Exponential, log, or neither?', tag: 'Log vs exponential tables',
+            problem: COURSE.tbl([['x', '64', '16', '4', '1'], ['y', '9', '7', '5', '3']]),
+            steps: [
+              { q: 'How do the x-values change?', type: 'mc', c: ['Multiply by $\\frac14$ each time', 'Subtract 48', 'Add the same amount'], a: 0, ex: '$64\\to16\\to4\\to1$.' },
+              { q: 'How do the y-values change?', type: 'mc', c: ['Subtract 2 each time', 'Divide by 2', 'Random'], a: 0, ex: '$9\\to7\\to5\\to3$.' },
+              { q: 'So the function could be…', type: 'mc', c: ['Logarithmic', 'Exponential', 'Neither'], a: 0, ex: 'Inputs multiply, outputs add → logarithmic.' },
+            ],
+          },
+          {
+            title: 'Read the inverse from a graph', tag: 'Log graphs',
+            problem: 'The graph of $g(x)=b^x$ passes through $(2,4)$ and $(0,1)$.',
+            graph: G([{ f: x => Math.pow(2, x), c: 1 }, { f: x => x, c: 3 }], { x: [-3, 5], y: [-3, 5], pts: [[2, 4], [0, 1]] }),
+            steps: [
+              { q: '$g^{-1}(4)=$', type: 'num', a: 2, ex: '$g(2)=4$, so $g^{-1}(4)=2$.' },
+              { q: '$g^{-1}(1)=$', type: 'num', a: 0, ex: '$g(0)=1$.' },
+              { q: 'The graph of $g^{-1}$ passes through…', type: 'mc', c: ['$(4,2)$ and $(1,0)$', '$(2,4)$ and $(0,1)$', '$(-2,-4)$'], a: 0, ex: 'Swap each point.' },
+            ],
+          },
+        ],
+        independent: [
+          { problem: 'Find the inverse of $h(x)=3^{2x}$.', type: 'mc', c: ['$\\frac12\\log_3 x$', '$2\\log_3 x$', '$\\log_3(2x)$', '$\\log_2 3x$'], a: 0, tip: 'Switch, then write in log form.', h: ['Switch: $x=3^{2y}$.', 'Log form: $\\log_3 x=2y$.', 'Divide by 2.'], steps: ['$x=3^{2y}$', '$\\log_3 x=2y$', '$h^{-1}(x)=\\frac12\\log_3 x$'], tag: 'Find exp/log inverses' },
+          { problem: 'Find the inverse of $f(x)=\\log_2(\\log_5 x)$.', type: 'mc', c: ['$5^{2^x}$', '$2^{5^x}$', '$\\log_5(\\log_2 x)$', '$10^x$'], a: 0, tip: 'Undo the OUTSIDE log first.', h: ['Switch: $x=\\log_2(\\log_5 y)$.', 'Undo log base 2: $2^x=\\log_5 y$.', 'Undo log base 5: $y=5^{2^x}$.'], steps: ['$2^x=\\log_5 y$', '$y=5^{2^x}$'], tag: 'Find exp/log inverses' },
+          { problem: '$k(x)=a^x$ has points $(0,1)$ and $(4,81)$. AROC of $y=\\log_a x$ on $[1,81]$? (fraction or decimal)', type: 'num', a: 0.05, tip: 'Swap the points.', h: ['Log points: $(1,0)$ and $(81,4)$.', '$\\frac{4-0}{81-1}$', '$\\frac4{80}$'], steps: ['$(1,0)$, $(81,4)$', '$\\frac{4}{80}=\\frac1{20}$'], tag: 'Log AROC' },
+        ],
+        quiz: [
+          { q: 'Logs and exponentials are…', type: 'mc', c: ['Inverses', 'The same function', 'Unrelated'], a: 0, ex: 'Your notes.', tag: 'Exp-log inverses' },
+          { q: 'Exponential tables: inputs ___, outputs ___', type: 'mc', c: ['add, multiply', 'multiply, add', 'add, add'], a: 0, ex: 'Like $f(x)$: x goes +2, y goes ×2.', tag: 'Log vs exponential tables' },
+          { q: 'Log tables: inputs ___, outputs ___', type: 'mc', c: ['multiply, add', 'add, multiply', 'multiply, multiply'], a: 0, ex: 'Swapped from exponential.', tag: 'Log vs exponential tables' },
+          { q: '$2^{\\log_2 x}=$', type: 'mc', c: ['$x$', '$2x$', '$\\log_2 x$'], a: 0, ex: 'They cancel.', tag: 'Exp-log inverses' },
+          { q: 'Inverse of $y=10^x$?', type: 'mc', c: ['$\\log x$', '$\\ln x$', '$x^{10}$'], a: 0, ex: 'Base 10 log.', tag: 'Find exp/log inverses' },
+          { q: 'Inverse of $y=e^x$?', type: 'mc', c: ['$\\ln x$', '$\\log x$', '$\\frac1{e^x}$'], a: 0, ex: '$\\ln$ is base $e$.', tag: 'Find exp/log inverses' },
+          { q: 'Vertical asymptote of $y=\\log_4 x$?', type: 'mc', c: ['$x=0$', '$y=0$', '$x=4$', 'none'], a: 0, ex: 'Swap of the exponential’s $y=0$.', tag: 'Log graphs' },
+          { q: '$y=\\log_b x$ always passes through…', type: 'mc', c: ['$(1,0)$', '$(0,1)$', '$(0,0)$'], a: 0, ex: '$\\log_b1=0$.', tag: 'Log graphs' },
+          { q: 'True or false: $\\log_2(-8)$ is defined.', type: 'tf', a: false, ex: 'Logs only take positive inputs.', tag: 'Log graphs' },
+        ],
+      },
     ],
   });
 })();
@@ -1402,4 +1550,11 @@ COURSE.addTips('u2', {
   'Evaluate logs': { s: 'To evaluate a log, find the power: base to what power equals the inside number? Fractions give negative answers.', h: ['Write it as base$^x$ = inside number.', 'If the numbers don’t match, write both as powers of the same small base (like 2 or 3).', 'Set the exponents equal and solve for $x$.'] },
   'Calculator logs': { s: 'LOG is base 10 and LN is base $e$. For another base, divide: $\\log_b c=\\dfrac{\\log c}{\\log b}$.', h: ['Which base is it? 10 → LOG, $e$ → LN.', 'Other base: type log(inside) ÷ log(base).', 'Round to 4 decimal places.'] },
   'Log scales': { s: 'On a log scale, 1, 10, 100, 1000 are equally spaced. Exponential data looks like a straight line.', h: ['Which two gridlines (powers of 10) is the number between?', 'Its height is $\\log$ of the number.', 'Straight line on a log scale → exponential growth.'] },
+});
+COURSE.addTips('u2', {
+  'Log vs exponential tables': { s: 'Exponential: x adds the same amount while y multiplies. Logarithmic: x multiplies while y adds.', h: ['Look at the x-values first: are they adding or multiplying?', 'Now the y-values: adding or multiplying?', 'x adds & y multiplies → exponential. x multiplies & y adds → logarithmic. Otherwise → neither.'] },
+  'Log graphs': { s: 'A log graph is the exponential graph mirrored over $y=x$. It passes through $(1,0)$ and has a vertical asymptote at $x=0$.', h: ['Take points from the exponential graph.', 'Swap each point’s x and y.', 'The asymptote $y=0$ becomes $x=0$.'] },
+  'Exp-log inverses': { s: 'A log and an exponential with the same base undo each other: $b^{\\log_b x}=x$ and $\\log_b(b^x)=x$.', h: ['Plug one function into the other.', 'Cancel the log and the exponential with the same base.', 'If what’s left is exactly $x$ (both ways), they are inverses.'] },
+  'Find exp/log inverses': { s: 'Switch x and y, then undo: turn an exponential into log form, or a log into exponential form.', h: ['Switch x and y.', 'Get the exponential part or the log part alone (divide out any number in front).', 'Change form: $b^y=x$ ↔ $y=\\log_b x$.'] },
+  'Log AROC': { s: 'To get points on the log, swap the points from the exponential. Then use the AROC formula.', h: ['Swap each point: $(a,b)\\to(b,a)$.', 'AROC = (change in y) ÷ (change in x).', 'Simplify the fraction.'] },
 });
